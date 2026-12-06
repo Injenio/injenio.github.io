@@ -1,0 +1,1495 @@
+<!doctype html><html lang="es"><head><meta charset=utf8><meta name="description" content="Crucigrama, críptico y Conexiones: tres juegos de palabras nuevos cada día, en castellano rioplatense. Gratis y sin registrarse."><meta property="og:title" content="InJenio · Juegos de palabras diarios"><meta property="og:description" content="Crucigrama, críptico y Conexiones. Una edición nueva cada día, gratis y sin registrarse."><meta property="og:url" content="https://injenio.github.io/"><meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta name="theme-color" content="#ffffff"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>InJenio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Tres secciones con color propio (azul crucigrama, verde críptico, violeta conexiones) sobre un fondo frío y limpio; la J roja del logo es el único rojo de la página */
+:root{
+  --bg:#f3f5fa; --card:#ffffff; --wash:#eef1f8; --line:#dfe3ee; --ink:#171b2e; --muted:#5a617d;
+  --red:#e2382d;
+  --cr:#2e5ce6; --cr-soft:#e3eaff; --ct:#0d8c6f; --ct-soft:#dcf3ec; --cx:#7449dc; --cx-soft:#ece5fc;
+  --accent:var(--cr); --accent-soft:var(--cr-soft); --accent-ink:#ffffff;
+  --sel:#ffd447; --word:#dde6ff; --bad:#c42d2d; --bad-soft:#fde6e5; --good:#178a4c;
+  --g-amarillo:#f5d360; --g-verde:#9ed27c; --g-azul:#94bdf0; --g-morado:#c3a7ef; --on-group:#171b2e;
+  --black:#171b2e; --cell:#ffffff; --mat:#ffe9a8;
+  --sombra:0 1px 2px rgba(23,27,46,.06),0 8px 24px rgba(23,27,46,.06);
+  --f-display:"Young Serif", Georgia, "Times New Roman", serif;
+  --f-ui:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --r:14px; --r-s:8px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1020; --card:#161a2d; --wash:#1d2238; --line:#2a304b; --ink:#eef0f8; --muted:#9ba2bf;
+  --red:#ff5b4f;
+  --cr:#86a2ff; --cr-soft:#1f2a55; --ct:#45d0aa; --ct-soft:#123a32; --cx:#b79cff; --cx-soft:#2c2350;
+  --accent-ink:#0d1020; --sel:#a8840e; --word:#243262; --bad:#ff8f8a; --bad-soft:#3d1d22; --good:#6fdc9c;
+  --black:#05060c; --cell:#1b2036; --mat:#5a4a12; --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1020; --card:#161a2d; --wash:#1d2238; --line:#2a304b; --ink:#eef0f8; --muted:#9ba2bf;
+  --red:#ff5b4f;
+  --cr:#86a2ff; --cr-soft:#1f2a55; --ct:#45d0aa; --ct-soft:#123a32; --cx:#b79cff; --cx-soft:#2c2350;
+  --accent-ink:#0d1020; --sel:#a8840e; --word:#243262; --bad:#ff8f8a; --bad-soft:#3d1d22; --good:#6fdc9c;
+  --black:#05060c; --cell:#1b2036; --mat:#5a4a12; --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+body[data-juego="criptico"]{--accent:var(--ct);--accent-soft:var(--ct-soft)}
+body[data-juego="conexiones"]{--accent:var(--cx);--accent-soft:var(--cx-soft)}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-ui);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo .j{color:var(--red)}
+
+/* cabecera */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.marca{font-family:var(--f-display);font-size:27px;background:none;border:0;padding:0;line-height:1;letter-spacing:-.01em}
+nav.secciones{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;background:var(--wash);border-radius:999px;padding:4px}
+nav.secciones button{background:none;border:0;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted)}
+nav.secciones button:hover{color:var(--ink)}
+nav.secciones button[aria-current="page"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(23,27,46,.12)}
+nav.secciones button[data-ir="crucigrama"][aria-current="page"]{color:var(--cr)}
+nav.secciones button[data-ir="criptico"][aria-current="page"]{color:var(--ct)}
+nav.secciones button[data-ir="conexiones"][aria-current="page"]{color:var(--cx)}
+@media (max-width:600px){nav.secciones{margin-left:0;width:100%;justify-content:space-between}nav.secciones button{padding:6px 8px;font-size:13px}}
+
+main{padding-block:28px 48px}
+.vista[hidden]{display:none!important}
+
+/* portada */
+.cabezal{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:26px 34px}
+.cabezal .ed{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:13px;font-weight:700;color:var(--muted)}
+.cabezal .ed span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.cabezal .ed span:last-child{display:none}
+.cabezal h1{font-family:var(--f-display);font-weight:400;font-size:clamp(58px,13vw,120px);line-height:.95;margin:.18em 0 .12em;letter-spacing:-.025em}
+.cabezal h1 .j{display:inline-block;transform:rotate(-6deg) translateY(.02em);animation:salta 3.2s ease-in-out 1s 1}
+@keyframes salta{0%,100%{transform:rotate(-6deg)}20%{transform:rotate(-6deg) translateY(-.12em)}35%{transform:rotate(-6deg)}}
+.cabezal p{margin:0;font-size:18px;color:var(--muted);max-width:34ch;text-wrap:balance}
+.cabezal p b{color:var(--ink);font-weight:700}
+.cabezal p .j{color:var(--red)}
+.cabezal p b{display:block}
+#p-frase{display:block;margin-top:4px;font-size:16px}
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.tarjetas{grid-template-columns:1fr}}
+.tarjeta{--c:var(--cr);--cs:var(--cr-soft);text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0;display:flex;flex-direction:column;overflow:hidden;min-width:0;box-shadow:var(--sombra);transition:transform .15s,box-shadow .15s}
+.tarjeta[data-j="criptico"]{--c:var(--ct);--cs:var(--ct-soft)}
+.tarjeta[data-j="conexiones"]{--c:var(--cx);--cs:var(--cx-soft)}
+.tarjeta:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(23,27,46,.06),0 16px 36px rgba(23,27,46,.1)}
+.tarjeta:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.motivo{height:132px;background:var(--cs);display:flex;align-items:center;justify-content:center}
+.tarjeta .info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.tarjeta .kicker{color:var(--c)}
+.tarjeta h2{font-family:var(--f-display);font-weight:400;font-size:32px;line-height:1.05;margin:0}
+.tarjeta p{margin:0;color:var(--muted)}
+.tarjeta .mini{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tarjeta .jugar{font-weight:800;color:var(--c);font-size:14px}
+/* motivos dibujados con CSS */
+.m-cr{display:grid;grid-template-columns:repeat(5,22px);gap:3px}
+.m-cr i{width:22px;height:22px;border-radius:4px;background:var(--card);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:12px;color:var(--cr)}
+.m-cr i.n{background:var(--cr)}
+.m-ct{display:flex;gap:5px}
+.m-ct i{width:30px;height:38px;border-radius:6px;background:var(--card);border:2px solid var(--ct);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--f-display);font-size:20px;color:var(--ct)}
+.m-ct i:nth-child(2){transform:translateY(-8px) rotate(-8deg)}.m-ct i:nth-child(3){transform:translateY(4px) rotate(6deg)}
+.m-cx{display:grid;grid-template-columns:repeat(4,26px);gap:5px}
+.m-cx i{width:26px;height:18px;border-radius:4px;background:var(--card)}
+.m-cx i.a{background:var(--g-amarillo)}.m-cx i.v{background:var(--g-verde)}.m-cx i.z{background:var(--g-azul)}.m-cx i.m{background:var(--g-morado)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px;background:var(--wash);color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.curso{background:var(--cs,var(--accent-soft));color:var(--c,var(--accent))}
+.chip.listo{background:var(--c,var(--ink));color:var(--card)}
+.chip.error{background:var(--bad-soft);color:var(--bad)}
+.archivo{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.archivo select{font:inherit;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.aviso{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:14px 18px;margin-bottom:22px}
+.aviso.error{border-color:var(--bad);background:var(--bad-soft)}
+.aviso h3{margin:0 0 6px;font-size:15px}
+.aviso ul{margin:0 0 10px;padding-left:18px;font-size:14px}
+.vacio{text-align:center;padding:56px 12px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+.vacio h2{font-family:var(--f-display);font-weight:400;color:var(--ink);font-size:30px;margin:0 0 8px}
+
+/* barra de juego */
+.barra{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.barra h2{font-family:var(--f-display);font-weight:400;font-size:clamp(32px,6vw,46px);line-height:1;margin:4px 0 0}
+.herr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reloj{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-width:64px;text-align:center}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;line-height:1.2;transition:background .12s,border-color .12s}
+.btn:hover{border-color:var(--ink)}
+.btn.prim{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.btn.prim:hover{opacity:.9}
+.btn.acento{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.chico{padding:6px 13px;font-size:13.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra);padding:20px}
+
+/* crucigrama */
+.cr-lay{--lado:min(620px,100vw - 64px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+/* en compu: el lado de la rejilla sale del alto de la ventana, para que se vea entera; las pistas nunca son más anchas que la rejilla */
+@media (min-width:761px){
+  #v-crucigrama{--g:min(740px,56vw - 20px,100vh - 236px)}
+  #v-crucigrama .barra{max-width:calc(var(--g) * 2.6 + 52px);margin-inline:auto}
+  .cr-lay{grid-template-columns:calc(var(--g) + 34px) minmax(0,calc(var(--g) * 1.6));justify-content:center}
+  .cr-lay .rejilla-caja{width:var(--g)}
+}
+.rejilla-caja{container-type:inline-size}
+@media (max-width:760px){.cr-lay{grid-template-columns:1fr}}
+body[data-juego="crucigrama"] .wrap{max-width:1600px}
+@media (min-width:761px){body[data-juego="crucigrama"] .pista-activa{min-height:42px;margin-bottom:10px}body[data-juego="crucigrama"] .pista-activa .txt{font-size:15px;padding:5px 4px}body[data-juego="crucigrama"] main{padding-top:12px}body[data-juego="crucigrama"] .barra{margin-bottom:10px;align-items:center}body[data-juego="crucigrama"] .barra .kicker{display:none}body[data-juego="crucigrama"] .barra h2{font-size:26px;margin:0}body[data-juego="crucigrama"] .pie{display:none}}
+.cr-lay>div:first-child{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra);padding:16px;min-width:0}
+@media (max-width:520px){.cr-lay>div:first-child{padding:10px}}
+.pista-activa{display:flex;align-items:stretch;border-radius:10px;margin-bottom:14px;background:var(--accent-soft);min-height:54px}
+.pista-activa button{background:none;border:0;padding:0 14px;font-size:22px;font-weight:700;color:var(--accent)}
+.pista-activa .txt{flex:1;min-width:0;padding:9px 4px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500}
+.pista-activa b{font-variant-numeric:tabular-nums;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:1px 7px;font-size:13px;white-space:nowrap}
+.rejilla-caja{position:relative;margin:0 auto}
+.rejilla{display:grid;border:2px solid var(--black);background:var(--black);gap:2px;border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.celda{position:relative;aspect-ratio:1;background:var(--cell);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(11px,calc(100cqw / var(--cols,11) * .54),32px);text-transform:uppercase;cursor:pointer;transition:background .08s}
+.celda.negra{background:var(--black);cursor:default}
+.celda .n{position:absolute;top:2px;left:3px;font-size:clamp(7px,calc(100cqw / var(--cols,11) * .23),13px);font-weight:700;line-height:1;color:var(--muted)}
+.celda.palabra{background:var(--word)}
+.celda.sel{background:var(--sel)}
+.celda.mal .l{color:var(--bad)}
+.celda.mal::after{content:"";position:absolute;inset:auto 18% 12% 18%;height:2px;background:var(--bad)}
+.celda.rev .l{color:var(--accent)}
+.celda.rev::before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 8px 8px 0;border-color:transparent var(--red) transparent transparent}
+.oculto{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0;font-size:16px;border:0;padding:0}
+/* pistas: dos columnas que entran enteras en pantalla; el tamaño de letra lo ajusta ajustarPistas() */
+.listas{--fs:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);height:calc(100vh - 92px - env(safe-area-inset-top,0px));font-size:var(--fs)}
+@media (min-width:761px) and (max-width:1279px){.listas{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}}
+.listas>div{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 6px 6px;box-shadow:var(--sombra)}
+.listas h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin:0 6px 4px;color:var(--accent)}
+.listas ol{list-style:none;margin:0;padding:0;overflow:auto;min-height:0;flex:1}
+.listas li{display:flex;gap:.45em;padding:.2em .4em;border-radius:6px;cursor:pointer;font-size:1em;line-height:1.28}
+.listas li:hover{background:var(--wash)}
+.listas li b{font-variant-numeric:tabular-nums;min-width:1.5em;text-align:right;color:var(--muted);flex:none}
+.listas li.act{background:var(--accent-soft)}
+.listas li.act b{color:var(--accent)}
+.listas li.hecha{color:var(--muted)}
+.listas li.hecha span{text-decoration:line-through;text-decoration-color:var(--line)}
+@media (max-width:760px){.listas{position:static;height:auto;font-size:14.5px;grid-template-columns:1fr}.listas ol{overflow:visible}.listas li{padding:5px 8px}}
+
+/* críptico */
+.niveles{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;margin-bottom:18px}
+.niveles button{border:0;background:none;padding:7px 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted)}
+.niveles button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.niveles button .ok{margin-left:5px}
+.ct-caja{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start;max-width:1000px}
+.ct-main{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra);padding:clamp(20px,4vw,36px)}
+.ct-ayudas{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra);padding:16px;display:grid;gap:8px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+.ct-ayudas .kicker{margin-bottom:2px}
+@media (max-width:760px){.ct-caja{grid-template-columns:1fr}.ct-ayudas{position:static;grid-template-columns:repeat(3,minmax(0,1fr))}.ct-ayudas .kicker,.ct-nota{grid-column:1/-1}.ayuda-ct small{display:none}.ayuda-ct{flex-direction:column;align-items:flex-start;gap:8px}}
+.ayuda-ct{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--wash);border-radius:12px;padding:11px 12px;transition:border-color .12s,transform .1s}
+.ayuda-ct:hover:not(:disabled){border-color:var(--accent)}
+.ayuda-ct:active:not(:disabled){transform:scale(.97)}
+.ayuda-ct:disabled{cursor:default}
+.ayuda-ct:disabled:not(.usada){opacity:.45}
+.ayuda-ct.usada{background:var(--card);border-color:var(--accent)}
+.ayuda-ct b{display:block;font-size:14.5px}
+.ayuda-ct small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+.muestra{flex:none;width:26px;height:18px;border-radius:4px;background:var(--card);position:relative}
+.a-def .muestra::after{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:3px;background:var(--accent);border-radius:2px}
+.a-ind .muestra{background:var(--accent-soft)}
+.a-mat .muestra{background:var(--mat)}
+.ct-nota{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.btn.rendirse{margin-left:auto;color:var(--muted);border-color:transparent;background:none}
+.btn.rendirse:hover{color:var(--bad);border-color:var(--bad)}
+.btn.rendirse.confirmar{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.explic.aparece-suave{animation:aparece .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:.35s}
+mark.mat{background:var(--mat);color:inherit;border-radius:4px;padding:0 4px}
+@keyframes brilla{0%{box-shadow:0 0 0 0 var(--accent)}40%{box-shadow:0 0 0 6px var(--accent-soft)}100%{box-shadow:0 0 0 0 transparent}}
+mark.brilla{animation:brilla .7s ease-out}
+.ct-pista{font-family:var(--f-display);font-size:clamp(26px,5.6vw,40px);line-height:1.22;margin:10px 0 6px;text-wrap:balance}
+.ct-pista .enum{font-family:var(--f-ui);font-size:.5em;color:var(--muted);font-weight:700;white-space:nowrap}
+mark.def{background:none;color:inherit;border-bottom:3px solid var(--accent);padding-bottom:1px}
+mark.ind{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 4px}
+.casillas{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin:24px 0 18px;cursor:text}
+.casillas .c{width:clamp(34px,9vw,48px);aspect-ratio:1;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(18px,5vw,24px);background:var(--bg);transition:border-color .1s}
+.casillas .c.foco{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-soft)}
+.casillas .c.fija{color:var(--accent)}
+.casillas input{position:absolute;inset:0;opacity:0;font-size:16px;width:100%;cursor:text}
+.casillas.sacude{animation:sacude .35s}
+@keyframes sacude{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ct-acc{display:flex;gap:8px;flex-wrap:wrap}
+.desbloq{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
+.desbloq .fila{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font-size:15px}
+@media (max-width:480px){.desbloq .fila{grid-template-columns:1fr;gap:0}}
+.desbloq .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800;padding-top:3px}
+.explic{margin-top:22px;background:var(--accent-soft);border-radius:12px;padding:18px 20px}
+.explic h3{font-family:var(--f-display);font-weight:400;font-size:30px;margin:2px 0 8px;letter-spacing:.06em}
+
+/* conexiones */
+.cx-caja{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra);padding:clamp(16px,3vw,26px)}
+.cx-intro{text-align:center;color:var(--muted);margin:0 0 16px}
+.grupo{border-radius:10px;padding:12px 10px;text-align:center;color:var(--on-group);margin-bottom:8px}
+.grupo.nuevo{animation:aparece .55s cubic-bezier(.2,1.5,.4,1) both}
+.grupo b{display:block;text-transform:uppercase;letter-spacing:.05em;font-size:14px;font-weight:800}
+.grupo span{font-size:14px;font-weight:500}
+.g-amarillo{background:var(--g-amarillo)}.g-verde{background:var(--g-verde)}.g-azul{background:var(--g-azul)}.g-morado{background:var(--g-morado)}
+@keyframes entra{from{transform:scale(.95);opacity:.5}to{transform:none;opacity:1}}
+.fichas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ficha{position:relative;aspect-ratio:1.4;border:0;border-radius:10px;background:var(--wash);font-weight:800;font-size:clamp(10.5px,3.1vw,15px);text-transform:uppercase;padding:4px;overflow-wrap:anywhere;line-height:1.15;transition:transform .1s,background .1s}
+.ficha:hover{background:color-mix(in srgb,var(--wash) 80%,var(--accent))}
+.ficha:active{transform:scale(.96)}
+.ficha.sel{background:var(--accent);color:var(--accent-ink)}
+.ficha .punto{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.errores{display:flex;justify-content:center;align-items:center;gap:8px;margin:18px 0;color:var(--muted);font-size:14px;font-weight:600}
+.errores i{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+.errores i.gastado{background:var(--line)}
+.cx-acc{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.cx-pista{text-align:center;margin:0 0 12px;font-size:14px}
+.cx-pista span{background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+
+/* capas */
+.capa{position:fixed;inset:0;background:rgba(13,16,32,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.capa[hidden]{display:none!important}
+.modal{background:var(--card);color:var(--ink);border-radius:18px;max-width:540px;width:100%;max-height:min(88vh,780px);overflow:auto;padding:28px 26px 24px;position:relative;box-shadow:0 24px 70px rgba(0,0,0,.28);animation:sube .22s ease-out}
+@keyframes sube{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.modal h2{font-family:var(--f-display);font-weight:400;font-size:34px;margin:2px 0 10px;line-height:1.05}
+.modal h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin:20px 0 6px;color:var(--accent)}
+.modal p{margin:0 0 10px}
+.modal ul{margin:0 0 10px;padding-left:18px}
+.modal li{margin-bottom:4px}
+.cerrar{position:absolute;top:12px;right:12px;border:0;background:var(--wash);font-size:22px;line-height:1;width:36px;height:36px;border-radius:50%}
+.cerrar:hover{background:var(--line)}
+.capa.hoja{align-items:flex-end}
+.capa.hoja .modal{border-radius:20px 20px 0 0;max-width:620px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+@media (min-width:700px){.capa.hoja{align-items:center}.capa.hoja .modal{border-radius:18px}}
+.ayuda-lista{display:grid;gap:8px;margin-top:14px}
+.ayuda-lista .btn{text-align:left;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;background:var(--wash);border-color:transparent}
+.ayuda-lista .btn:hover:not(:disabled){border-color:var(--accent)}
+.ayuda-lista .btn small{color:var(--muted);font-weight:500}
+.btn.peligro{color:var(--bad)}
+.stats{display:flex;gap:12px;margin:14px 0 4px}
+.stats div{display:flex;flex-direction:column;background:var(--accent-soft);border-radius:12px;padding:12px 18px;min-width:110px}
+.stats b{font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stats span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-top:4px}
+pre.compartir{background:var(--wash);border-radius:12px;padding:14px 16px;font-family:var(--f-ui);font-size:15px;white-space:pre-wrap;margin:16px 0;user-select:all}
+.fila-btn{display:flex;gap:8px;flex-wrap:wrap}
+.ej-grid{display:grid;grid-template-columns:repeat(4,38px);gap:2px;background:var(--black);border:2px solid var(--black);border-radius:6px;overflow:hidden;width:max-content;margin:8px 0 12px}
+.ej-grid div{aspect-ratio:1;background:var(--cell);display:flex;align-items:center;justify-content:center;font-weight:800}
+.ej-grid .x{background:var(--black)}
+.ej-grid .w{background:var(--word)}
+.ej-grid .s{background:var(--sel)}
+.paso{border-left:3px solid var(--accent);padding:6px 0 6px 12px;margin:8px 0}
+.ej-fichas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.ej-fichas button{border:0;border-radius:8px;background:var(--wash);padding:10px 2px;font-weight:800;font-size:12px}
+.ej-fichas button.ok{background:var(--g-verde);color:var(--on-group)}
+
+.pie{padding-block:10px calc(12px + env(safe-area-inset-bottom,0px));font-size:10.5px;color:var(--muted);text-align:center;letter-spacing:.02em;opacity:.8}
+.pie .j{color:var(--red)}
+@keyframes aparece{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+@keyframes salto{0%{transform:none}35%{transform:translateY(-16px) scale(1.04)}65%{transform:translateY(3px)}100%{transform:none}}
+@keyframes temblor{15%,55%{transform:translateX(-7px)}35%,75%{transform:translateX(7px)}100%{transform:none}}
+@keyframes pierde{0%{transform:scale(1)}35%{transform:scale(1.9);background:var(--bad)}100%{transform:scale(1);background:var(--line)}}
+@keyframes pulso{0%{transform:none}45%{transform:scale(1.1);box-shadow:0 0 0 2px var(--accent)}100%{transform:none}}
+@keyframes ola{0%{transform:none}40%{transform:translateY(-8px) scale(1.08);background:var(--accent-soft)}100%{transform:none}}
+@keyframes gira{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0);background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}}
+@keyframes latido{0%,100%{transform:none}50%{transform:scale(1.06)}}
+.ficha.salta{animation:salto .5s ease-out both;z-index:2}
+.ficha.tiembla,.celda.tiembla{animation:temblor .42s ease-in-out}
+.errores i.pierde{animation:pierde .55s ease-out}
+.celda.pulso{animation:pulso .45s ease-out;z-index:2}
+.celda.ola{animation:ola .6s ease-out both;z-index:2}
+.casillas .c.gira{animation:gira .5s ease-out both}
+.modal .stats div{animation:aparece .45s cubic-bezier(.2,1.5,.4,1) both}
+.modal .stats div+div{animation-delay:.12s}
+.modal h2.festejo{animation:latido .6s ease-in-out 2}
+.confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.tostada{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:30;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+/* movimiento: entradas cortas, siempre desde un estado visible al final */
+@keyframes vistaEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fundido{from{opacity:0}to{opacity:1}}
+@keyframes tostEntra{from{opacity:0;transform:translate(-50%,14px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes letraPop{0%{transform:scale(.35);opacity:.2}65%{transform:scale(1.18)}100%{transform:none;opacity:1}}
+@keyframes pistaCambia{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes elige{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes grupoEntra{0%{opacity:0;transform:translateY(12px) scale(.94)}60%{opacity:1;transform:translateY(-2px) scale(1.02)}100%{transform:none}}
+@keyframes barraCrece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vista.entra{animation:vistaEntra .34s cubic-bezier(.2,.8,.2,1) backwards}
+.tarjetas .tarjeta{animation:vistaEntra .5s cubic-bezier(.2,.8,.2,1) backwards}
+.tarjetas .tarjeta:nth-child(2){animation-delay:.07s}.tarjetas .tarjeta:nth-child(3){animation-delay:.14s}
+.capa:not([hidden]){animation:fundido .18s ease-out}
+.tostada:not([hidden]){animation:tostEntra .28s cubic-bezier(.2,1.3,.4,1)}
+.celda .l{display:inline-block}
+.celda .l.pop{animation:letraPop .2s ease-out}
+.pista-activa .txt.cambia>*{animation:pistaCambia .22s ease-out}
+.listas li{transition:background .15s}
+.listas li.cruce{background:var(--wash)}
+.listas li.cruce b{color:var(--ink)}
+.grupo.nuevo{animation:grupoEntra .55s cubic-bezier(.2,.9,.3,1) both}
+.ficha{transition:transform .12s,background .15s,color .15s,box-shadow .15s}
+.ficha.sel{box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent)}
+.ficha.elige,.casillas .c.elige{animation:elige .22s ease-out}
+.ficha.media{font-size:clamp(10px,2.7vw,13.5px)}
+.ficha.larga{font-size:clamp(9px,2.3vw,12px);letter-spacing:-.01em}
+.cx-teclas{text-align:center;color:var(--muted);font-size:12.5px;margin:12px 0 0}
+.cx-teclas kbd,.atajos kbd{font-family:var(--f-ui);font-size:11.5px;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card);color:var(--ink)}
+@media (max-width:760px){.cx-teclas{display:none}}
+.atajos{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:4px 0 8px}
+.chip.prog{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+
+/* resumen de racha en la portada */
+.resumen{display:flex;justify-content:center;margin:-12px 0 26px}
+.resumen-caja{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 22px;box-shadow:var(--sombra)}
+.resumen .dato{display:flex;align-items:baseline;gap:7px;font-size:13.5px;color:var(--muted);font-weight:600}
+.resumen .dato b{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tira{display:flex;gap:4px;align-items:center}
+.tira i{width:12px;height:22px;border-radius:4px;background:var(--wash);display:flex;flex-direction:column-reverse;overflow:hidden;gap:1px}
+.tira i s{display:block;flex:1;background:transparent;text-decoration:none}
+.tira i s.cr{background:var(--cr)}.tira i s.ct{background:var(--ct)}.tira i s.cx{background:var(--cx)}
+.tira i.hoy{outline:2px solid var(--ink);outline-offset:1px}
+@media (max-width:600px){.resumen-caja{border-radius:var(--r);padding:12px 16px}.tira i{width:9px}}
+
+/* estadísticas */
+.est-tabs{display:flex;gap:4px;background:var(--wash);border-radius:999px;padding:4px;margin:6px 0 16px;flex-wrap:wrap}
+.est-tabs button{flex:1;border:0;background:none;border-radius:999px;padding:7px 10px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.est-tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(23,27,46,.12)}
+.est-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.est-grid div{background:var(--wash);border-radius:12px;padding:12px 12px 10px;display:flex;flex-direction:column;animation:vistaEntra .35s cubic-bezier(.2,.8,.2,1) backwards}
+.est-grid div:nth-child(2){animation-delay:.04s}.est-grid div:nth-child(3){animation-delay:.08s}.est-grid div:nth-child(4){animation-delay:.12s}.est-grid div:nth-child(5){animation-delay:.16s}.est-grid div:nth-child(6){animation-delay:.2s}
+.est-grid b{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.05;font-variant-numeric:tabular-nums}
+.est-grid span{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:4px}
+.dist{display:grid;gap:6px;margin-top:6px}
+.dist .f{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+.dist .barra-d{height:22px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;min-width:28px;transform-origin:left;animation:barraCrece .6s cubic-bezier(.2,.8,.2,1) backwards;font-variant-numeric:tabular-nums}
+.dist .barra-d.cero{background:var(--wash);color:var(--muted)}
+.calendario{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:6px}
+.calendario div{aspect-ratio:1;border-radius:8px;background:var(--wash);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);gap:3px;font-variant-numeric:tabular-nums}
+.calendario div .p{display:flex;gap:2px}
+.calendario div .p i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.calendario div .p i.cr{background:var(--cr)}.calendario div .p i.ct{background:var(--ct)}.calendario div .p i.cx{background:var(--cx)}
+.calendario div.hoy{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.modal .est-nota{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+.intentos{display:grid;gap:4px;justify-content:start;margin:14px 0 4px}
+.intentos div{display:flex;gap:4px}
+.intentos i{width:24px;height:24px;border-radius:6px;animation:aparece .3s cubic-bezier(.2,1.5,.4,1) backwards}
+.i-amarillo{background:var(--g-amarillo)}.i-verde{background:var(--g-verde)}.i-azul{background:var(--g-azul)}.i-morado{background:var(--g-morado)}
+.btn-est{display:none}
+@media (min-width:601px){.btn-est{display:inline-flex}}
+
+/* puntos */
+.chip.pts{background:var(--accent-soft);color:var(--accent);font-weight:800;gap:4px}
+.chip.pts .pre{font-weight:700;opacity:.8}
+.chip.pts b{font-weight:800;min-width:1ch}
+#pts-hoy{--accent:var(--ink);--accent-soft:var(--wash);margin-left:0}
+body[data-juego="crucigrama"] #pts-hoy{--accent:var(--cr);--accent-soft:var(--cr-soft)}
+body[data-juego="criptico"] #pts-hoy{--accent:var(--ct);--accent-soft:var(--ct-soft)}
+body[data-juego="conexiones"] #pts-hoy{--accent:var(--cx);--accent-soft:var(--cx-soft)}
+@media (max-width:640px){#pts-hoy{display:none}}
+@keyframes chipPop{0%{transform:none}35%{transform:scale(1.18);box-shadow:0 0 0 4px var(--accent-soft)}100%{transform:none}}
+.chip.chipPop{animation:chipPop .5s cubic-bezier(.2,1.4,.4,1)}
+.flota{position:fixed;z-index:35;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 12px 5px;border-radius:999px;background:var(--card);color:var(--accent);box-shadow:0 6px 20px rgba(23,27,46,.22);border:1.5px solid var(--accent);animation:flota 1.5s cubic-bezier(.2,.8,.2,1) both;line-height:1}
+.flota b{font-family:var(--f-display);font-weight:400;font-size:22px}
+.flota small{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.flota.neg{color:var(--bad);border-color:var(--bad)}
+@keyframes flota{0%{opacity:0;transform:translate(-50%,-40%) scale(.5)}14%{opacity:1;transform:translate(-50%,-115%) scale(1.15)}28%{transform:translate(-50%,-125%) scale(1)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-250%) scale(.95)}}
+.celda{transition:background .25s}
+.celda.ok:not(.sel):not(.palabra){background:color-mix(in srgb,var(--good) 17%,var(--cell))}
+.celda.ok.palabra:not(.sel){background:color-mix(in srgb,var(--good) 22%,var(--word))}
+.listas li.ok b{color:var(--good)}
+.listas li.ok span::after{content:" ✓";color:var(--good);font-weight:800;text-decoration:none;display:inline-block}
+.stats{flex-wrap:wrap}
+.stats div{flex:1 1 96px;min-width:96px}
+.stats .pts{background:var(--accent)}
+.stats .pts b{color:var(--accent-ink)}
+.stats .pts span{color:var(--accent-ink);opacity:.85}
+.desglose{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:5px;font-size:14px}
+.desglose li{display:flex;align-items:baseline;gap:8px;margin:0;animation:vistaEntra .35s cubic-bezier(.2,.8,.2,1) backwards}
+.desglose li:nth-child(2){animation-delay:.06s}.desglose li:nth-child(3){animation-delay:.12s}.desglose li:nth-child(4){animation-delay:.18s}.desglose li:nth-child(5){animation-delay:.24s}
+.desglose li i{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-3px)}
+.desglose li b{font-variant-numeric:tabular-nums;color:var(--good)}
+.desglose li b.neg{color:var(--bad)}
+.resumen{flex-direction:column;align-items:center;gap:14px}
+.rango{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--muted);font-weight:600}
+.rango .r-nom{font-family:var(--f-display);font-size:19px;color:var(--ink);font-weight:400}
+.rango .r-nom::before{content:"★ ";color:var(--red)}
+.r-barra{width:150px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.r-barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cr),var(--cx));transform-origin:left;animation:barraCrece .9s cubic-bezier(.2,.8,.2,1) .15s backwards}
+.tarjeta .motivo>*{transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.tarjeta:hover .motivo>*{transform:scale(1.08) rotate(-2deg)}
+.tarjeta:hover .m-ct i:nth-child(1){transform:translateY(3px) rotate(5deg)}
+.tarjeta .motivo{transition:background .25s}
+.tarjeta:active{transform:translateY(-1px) scale(.99)}
+/* tic de palabra correcta: aparece sobre la palabra, se dibuja y se va solo */
+.tic{position:absolute;z-index:6;pointer-events:none;width:var(--t,34px);height:var(--t,34px);margin:calc(var(--t,34px) / -2) 0 0 calc(var(--t,34px) / -2);animation:ticVida 1.4s cubic-bezier(.2,.9,.3,1) both}
+.tic::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--good);opacity:0;animation:ticHalo .7s ease-out .12s}
+.tic svg{position:relative;display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 10px rgba(23,27,46,.28))}
+.tic circle{fill:var(--good)}
+.tic path{fill:none;stroke:var(--card);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;animation:ticTraza .34s cubic-bezier(.6,0,.3,1) .16s backwards}
+@keyframes ticVida{0%{opacity:0;transform:scale(.3) rotate(-25deg)}18%{opacity:1;transform:scale(1.15) rotate(4deg)}30%{transform:scale(1) rotate(0)}75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px) scale(.85)}}
+@keyframes ticTraza{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
+@keyframes ticHalo{from{opacity:.45;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
+@keyframes tildaPop{0%{opacity:0;transform:scale(0) rotate(-30deg)}100%{opacity:1;transform:none}}
+@keyframes liOk{0%{background:color-mix(in srgb,var(--good) 28%,transparent)}100%{background:transparent}}
+.listas li.recien{animation:liOk .6s ease-out}
+.listas li.recien span::after{animation:tildaPop .6s cubic-bezier(.2,1.6,.4,1) backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <button class="marca logo" id="ir-portada" aria-label="InJenio, ir a la portada">In<span class="j">J</span>enio</button>
+    <nav class="secciones" aria-label="Juegos">
+      <button data-ir="portada">Portada</button>
+      <button data-ir="crucigrama">Crucigrama</button>
+      <button data-ir="criptico">Críptico</button>
+      <button data-ir="conexiones">Conexiones</button>
+    </nav>
+    <span class="chip pts" id="pts-hoy" hidden title="Puntos de esta edición">★ <b>0</b> <span class="post">hoy</span></span>
+    <button class="btn chico btn-est" data-estadisticas>Estadísticas</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- PORTADA -->
+  <section class="vista" id="v-portada">
+    <div class="cabezal">
+      <div class="ed"><span id="p-num">Edición diaria</span><span id="p-fecha">&nbsp;</span><span>Pasatiempos</span></div>
+      <h1 class="logo">In<span class="j">J</span>enio</h1>
+      <p class="bajada"><b>Tres desafíos de in<span class="j">j</span>enio, todos los días.</b> <span id="p-frase">¿Te animás a resolverlos antes del café?</span></p>
+    </div>
+    <div class="resumen" id="p-resumen" hidden></div>
+    <div id="p-aviso"></div>
+    <div id="p-cuerpo">
+      <div class="vacio"><h2>Cargando la edición…</h2><p>Un segundo.</p></div>
+    </div>
+  </section>
+
+  <!-- CRUCIGRAMA -->
+  <section class="vista" id="v-crucigrama" hidden>
+    <div class="barra">
+      <div><div class="kicker" id="cr-dif">Crucigrama</div><h2>Crucigrama</h2></div>
+      <div class="herr">
+        <span class="chip prog" id="cr-prog"></span>
+        <span class="chip pts" id="cr-pts" title="Puntos de este crucigrama">★ <span class="pre"></span><b>0</b></span>
+        <span class="reloj" id="cr-reloj" aria-label="Tiempo">0:00</span>
+        <button class="btn chico" data-como="crucigrama">¿Cómo se juega?</button>
+        <button class="btn chico acento" data-ayudas="crucigrama">Ayudas</button>
+      </div>
+    </div>
+    <div class="cr-lay">
+      <div>
+        <div class="pista-activa">
+          <button id="cr-ant" aria-label="Pista anterior">‹</button>
+          <div class="txt" id="cr-pista" aria-live="polite"></div>
+          <button id="cr-sig" aria-label="Pista siguiente">›</button>
+        </div>
+        <div class="rejilla-caja">
+          <div class="rejilla" id="cr-rejilla" role="grid" aria-label="Rejilla del crucigrama"></div>
+          <input class="oculto" id="cr-input" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Escribir letra">
+        </div>
+      </div>
+      <div class="listas">
+        <div><h3>Horizontales</h3><ol id="cr-h"></ol></div>
+        <div><h3>Verticales</h3><ol id="cr-v"></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRÍPTICO -->
+  <section class="vista" id="v-criptico" hidden>
+    <div class="barra">
+      <div><div class="kicker">Una pista, una palabra</div><h2>Críptico del día</h2></div>
+      <div class="herr">
+        <span class="chip pts" id="ct-pts" title="Puntos de este críptico">★ <span class="pre"></span><b>0</b></span>
+        <span class="reloj" id="ct-reloj">0:00</span>
+        <button class="btn chico" data-como="criptico">¿Cómo se juega?</button>
+      </div>
+    </div>
+    <div class="ct-caja" id="ct-caja"></div>
+  </section>
+
+  <!-- CONEXIONES -->
+  <section class="vista" id="v-conexiones" hidden>
+    <div class="barra">
+      <div><div class="kicker">Cuatro grupos de cuatro</div><h2>Conexiones</h2></div>
+      <div class="herr">
+        <span class="chip pts" id="cx-pts" title="Puntos de estas Conexiones">★ <span class="pre"></span><b>0</b></span>
+        <span class="reloj" id="cx-reloj">0:00</span>
+        <button class="btn chico" data-como="conexiones">¿Cómo se juega?</button>
+        <button class="btn chico acento" data-ayudas="conexiones">Ayudas</button>
+      </div>
+    </div>
+    <div class="cx-caja" id="cx-caja"></div>
+  </section>
+</main>
+<footer class="pie"><div class="wrap">In<span class="j">J</span>enio · Creado por <span class="j">J</span>uan <span class="j">J</span>osé Arias Uriburu</div></footer>
+
+<div class="capa" id="capa-modal" hidden><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
+<div class="capa hoja" id="capa-hoja" hidden><div class="modal" role="dialog" aria-modal="true" id="hoja"></div></div>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\u0001/g, "Ñ");
+const LETRA = /^[A-ZÑ]$/;
+const LANZAMIENTO = "2026-10-22";
+const JUEGOS = ["crucigrama", "criptico", "conexiones"];
+const NIVELES = ["facil", "medio", "dificil"];
+const NOMBRE_NIVEL = {facil:"Fácil", medio:"Medio", dificil:"Difícil"};
+function criptoDe(d) {
+  const c = d?.criptico; if (!c) return null;
+  if (c.pista) return Object.assign({nivel: "medio"}, c);
+  const n = ["medio", "facil", "dificil"].find(k => c[k]); return n ? Object.assign({nivel: n}, c[n]) : null;
+}
+const TIPOS = {anagrama:"Anagrama", contenedor:"Inserción", inversion:"Lectura al revés", bifronte:"Lectura al revés (bifronte)", homofono:"Homófono", oculta:"Palabra oculta", iniciales:"Iniciales o finales", eliminacion:"Resta", resta:"Resta", doble_definicion:"Doble definición", compuesta:"Charada", charada:"Charada (piezas en orden)", insercion:"Inserción", sustitucion:"Sustitución", letras_alternas:"Letras alternas", traduccion:"Traducción", combinado:"Mecanismo combinado", pista_completa:"Pista completa"};
+const EMOJI = {amarillo:"🟨", verde:"🟩", azul:"🟦", morado:"🟪"};
+
+// ---------- almacenamiento local ----------
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+// ---------- utilidades de fecha ----------
+const hoyLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const aFecha = f => new Date(f + "T12:00:00");
+const fechaLarga = f => aFecha(f).toLocaleDateString("es-AR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+const fechaCorta = f => aFecha(f).toLocaleDateString("es-AR", {weekday:"long", day:"2-digit", month:"2-digit"});
+const numEdicion = f => Math.round((aFecha(f) - aFecha(LANZAMIENTO)) / 864e5) + 1;
+const dificultadDia = f => { const d = aFecha(f).getDay(); return d === 0 ? "Difícil" : d >= 4 ? "Avanzado" : "Fácil"; };
+const reloj = ms => { const s = Math.floor(ms / 1000); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return h ? `${h}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}` : `${m}:${String(ss).padStart(2,"0")}`; };
+
+// ---------- historial y rachas (se guardan solo en este navegador) ----------
+const HKEY = "injenio:hist";
+const fechaStr = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const sumarDias = (f, n) => { const d = aFecha(f); d.setDate(d.getDate() + n); return fechaStr(d); };
+function resumenDe(j, s) {
+  if (j === "crucigrama") return {ms: s.ms || 0, ok: true, ayudas: (s.rev?.length || 0) + (s.verif || 0)};
+  if (j === "criptico") return {ms: s.ms || 0, ok: !s.rendido, ayudas: (s.usadas || []).length};
+  return {ms: s.ms || 0, ok: !!s.gano, errores: s.errores || 0, ayudas: (s.pistasPal || []).length + (s.pistaCat ? 1 : 0)};
+}
+function leerHist() {
+  const h = ls.get(HKEY, {}) || {};
+  try {   // partidas terminadas antes de que existiera el historial
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) || "", m = /^injenio:(\d{4}-\d{2}-\d{2}):(crucigrama|criptico|conexiones):/.exec(k);
+      if (!m || h[m[1]]?.[m[2]]) continue;
+      const s = ls.get(k, null); if (!s || !s.fin) continue;
+      (h[m[1]] ||= {})[m[2]] = resumenDe(m[2], s);
+    }
+  } catch {}
+  return h;
+}
+let HIST = leerHist();
+function rachas(filtro) {
+  const ok = new Set(Object.keys(HIST).filter(f => filtro(HIST[f] || {})));
+  const hoy = hoyLocal();
+  let cur = 0, f = ok.has(hoy) ? hoy : sumarDias(hoy, -1);
+  while (ok.has(f)) { cur++; f = sumarDias(f, -1); }
+  let mejor = 0, run = 0, prev = null;
+  for (const x of [...ok].sort()) { run = prev && sumarDias(prev, 1) === x ? run + 1 : 1; mejor = Math.max(mejor, run); prev = x; }
+  return {cur, mejor, total: ok.size};
+}
+const rachaGeneral = () => rachas(d => JUEGOS.some(j => d[j]?.ok));
+const rachaJuego = j => rachas(d => d[j]?.ok);
+const dias = n => `${n} ${n === 1 ? "día" : "días"}`;
+
+function hash(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function mezclar(arr, semilla) { const a = arr.slice(); let s = semilla || 1; for (let i = a.length - 1; i > 0; i--) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const sinMovimiento = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+const espera = ms => new Promise(r => setTimeout(r, sinMovimiento() ? 0 : ms));
+function animar(els, clase, escalon = 0) {
+  els.forEach((el, i) => { el.classList.remove(clase); void el.offsetWidth; el.style.animationDelay = escalon ? (i * escalon) + "ms" : ""; el.classList.add(clase);
+    el.addEventListener("animationend", () => { el.classList.remove(clase); el.style.animationDelay = ""; }, {once: true}); });
+}
+function confeti() {
+  if (sinMovimiento()) return;
+  const c = document.createElement("canvas"); c.className = "confeti"; c.setAttribute("aria-hidden", "true"); document.body.append(c);
+  const ctx = c.getContext("2d"), dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr; ctx.scale(dpr, dpr);
+  const css = getComputedStyle(document.documentElement);
+  const cols = ["--g-amarillo","--g-verde","--g-azul","--g-morado","--red","--cr"].map(v => css.getPropertyValue(v).trim() || "#e2382d");
+  const ps = Array.from({length: 150}, (_, i) => ({x: W * (i % 2 ? .25 : .75) + (Math.random() - .5) * 80, y: H * .45, vx: (Math.random() - .5) * 13 + (i % 2 ? 3 : -3), vy: -Math.random() * 15 - 6, r: Math.random() * 7 + 5, c: cols[i % cols.length], a: Math.random() * 6, va: (Math.random() - .5) * .35}));
+  const t0 = performance.now();
+  (function cuadro(t) {
+    const dt = t - t0; ctx.clearRect(0, 0, W, H);
+    for (const p of ps) { p.vy += .38; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = Math.max(0, 1 - Math.max(0, dt - 1400) / 900); ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); ctx.restore(); }
+    if (dt < 2300) requestAnimationFrame(cuadro); else c.remove();
+  })(t0);
+}
+let tostTimer;
+function tostada(msg) { let t = $(".tostada"); if (!t) { t = document.createElement("div"); t.className = "tostada"; t.setAttribute("role", "status"); document.body.append(t); } t.textContent = msg; t.hidden = false; clearTimeout(tostTimer); tostTimer = setTimeout(() => t.hidden = true, 2400); }
+
+
+// ---------- puntos y rangos ----------
+const PKEY = "injenio:pts";
+let PTS = ls.get(PKEY, {}) || {};
+const BASE_CT = {facil: 150, medio: 250, dificil: 400};
+const GRUPO_PTS = {amarillo: 40, verde: 60, azul: 80, morado: 120};
+const RANGOS = [[0, "Aprendiz"], [1000, "Curioso"], [4000, "Ingenioso"], [10000, "Sagaz"], [20000, "Lúcido"], [40000, "Genio"]];
+const num = n => Number(n || 0).toLocaleString("es-AR");
+const sumaObj = o => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
+const ptsDia = f => sumaObj(PTS[f]);
+const totalPts = () => Object.values(PTS).reduce((a, d) => a + sumaObj(d), 0);
+function rangoDe(t) {
+  let i = 0; RANGOS.forEach((r, k) => { if (t >= r[0]) i = k; });
+  const sig = RANGOS[i + 1];
+  return {i, nombre: RANGOS[i][1], sig: sig ? sig[0] : null, pct: sig ? (t - RANGOS[i][0]) / (sig[0] - RANGOS[i][0]) : 1};
+}
+function contar(el, desde, hasta, dur = 650) {
+  if (!el) return;
+  const tok = el._tok = (el._tok || 0) + 1;
+  if (sinMovimiento() || desde === hasta) { el.textContent = num(hasta); return; }
+  const t0 = performance.now();
+  (function paso(t) {
+    if (el._tok !== tok) return;
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = num(Math.round(desde + (hasta - desde) * e));
+    if (p < 1) requestAnimationFrame(paso);
+  })(t0);
+}
+function flotar(n, ancla, texto, retraso = 0) {
+  if (sinMovimiento() || !ancla || !n) return;
+  const r = ancla.getBoundingClientRect(); if (!r.width && !r.height) return;
+  const el = document.createElement("div");
+  el.className = "flota" + (n < 0 ? " neg" : ""); el.setAttribute("aria-hidden", "true");
+  el.innerHTML = `<b>${n > 0 ? "+" : "−"}${Math.abs(n)}</b>${texto ? `<small>${esc(texto)}</small>` : ""}`;
+  el.style.left = Math.min(innerWidth - 50, Math.max(50, r.left + r.width / 2)) + "px"; el.style.top = Math.max(70, r.top) + "px";
+  if (retraso) el.style.animationDelay = retraso + "ms";
+  document.body.append(el);
+  el.addEventListener("animationend", () => el.remove()); setTimeout(() => el.remove(), 2400 + retraso);
+}
+function guardarPts(j) {
+  const s = EST[j], antes = rangoDe(totalPts()).i;
+  (PTS[DIA.fecha] ||= {})[j] = s.pts || 0; ls.set(PKEY, PTS);
+  const r = rangoDe(totalPts());
+  if (r.i > antes) setTimeout(() => { tostada(`¡Nuevo rango: ${r.nombre}!`); confeti(); }, 1600);
+}
+const CHIP_PTS = {crucigrama: "#cr-pts", criptico: "#ct-pts", conexiones: "#cx-pts"};
+let hdrPrev = 0;
+function pintarPuntos(j, desde) {
+  if (!DIA) return;
+  for (const x of (j ? [j] : JUEGOS)) {
+    const el = $(CHIP_PTS[x]), s = EST[x]; if (!el || !s) continue;
+    const vale = x === "criptico" && !s.fin;
+    const v = vale ? CT.vale() : (s.pts || 0);
+    el.querySelector(".pre").textContent = vale ? "vale " : "";
+    contar(el.querySelector("b"), desde == null ? v : desde, v);
+    if (desde != null && desde !== v) animar([el], "chipPop");
+  }
+  const h = $("#pts-hoy"); if (h) {
+    const t = ptsDia(DIA.fecha); h.hidden = false;
+    h.querySelector(".post").textContent = DIA.fecha === hoyLocal() ? "hoy" : "en esta edición";
+    contar(h.querySelector("b"), hdrPrev, t); if (t !== hdrPrev) animar([h], "chipPop"); hdrPrev = t;
+  }
+}
+// suma (o resta) puntos con un concepto; el puntaje nunca baja de cero
+function sumar(j, clave, n, ancla, texto, retraso = 0) {
+  const s = EST[j]; if (!s || !n) return;
+  s.d ||= {}; const antes = s.pts || 0;
+  s.d[clave] = (s.d[clave] || 0) + n; s.pts = Math.max(0, sumaObj(s.d));
+  guardar(j); guardarPts(j);
+  if (ancla && s.pts !== antes) flotar(s.pts - antes, ancla, texto, retraso);
+  pintarPuntos(j, antes);
+}
+function fijar(j, d) {
+  const s = EST[j], antes = s.pts || 0; s.d = d; s.pts = Math.max(0, sumaObj(d));
+  guardar(j); guardarPts(j); pintarPuntos(j, antes);
+}
+
+// ---------- validación (mismas reglas que el generador) ----------
+function tramos(g) {
+  const n = g.length, m = g[0].length, res = [];
+  for (let r = 0; r < n; r++) for (let c = 0; c < m; c++) {
+    if (g[r][c] === "#") continue;
+    if ((c === 0 || g[r][c-1] === "#") && c + 1 < m && g[r][c+1] !== "#") res.push("H," + r + "," + c);
+    if ((r === 0 || g[r-1][c] === "#") && r + 1 < n && g[r+1][c] !== "#") res.push("V," + r + "," + c);
+  }
+  return res;
+}
+function validarDia(d) {
+  const e = {crucigrama: [], criptico: [], conexiones: []};
+  const cr = d.crucigrama || {}, g = cr.rejilla || [];
+  if (!g.length || g.length !== cr.filas || g.some(f => f.length !== cr.columnas)) e.crucigrama.push("el tamaño de la rejilla no coincide con filas y columnas");
+  else {
+    const esperados = new Set(tramos(g)), dados = new Set();
+    for (const [clave, dir] of [["horizontales","H"],["verticales","V"]]) for (const p of (cr.pistas?.[clave] || [])) {
+      dados.add(`${dir},${p.fila},${p.columna}`);
+      let r = p.fila, c = p.columna, letras = "";
+      while (r < cr.filas && c < cr.columnas && g[r]?.[c] && g[r][c] !== "#") { letras += g[r][c]; dir === "H" ? c++ : r++; }
+      if (letras !== p.respuesta) e.crucigrama.push(`${dir === "H" ? "horizontal" : "vertical"} en fila ${p.fila} columna ${p.columna} dice ${p.respuesta} pero la rejilla dice ${letras}`);
+      if (!String(p.pista || "").trim()) e.crucigrama.push(`falta el texto de la pista en fila ${p.fila} columna ${p.columna}`);
+    }
+    for (const x of esperados) if (!dados.has(x)) { const [dd, r, c] = x.split(","); e.crucigrama.push(`falta pista ${dd === "H" ? "horizontal" : "vertical"} en fila ${r} columna ${c}`); }
+  }
+  {
+    const x = criptoDe(d), n = x?.nivel;
+    if (!x) e.criptico.push("falta el críptico");
+    else {
+      if (!NOMBRE_NIVEL[n]) e.criptico.push("el nivel tiene que ser facil, medio o dificil");
+      for (const k of ["pista","enumeracion","solucion","definicion","tipoMecanismo","material","explicacion"]) if (!String(x[k] || "").trim()) e.criptico.push(`falta ${k}`);
+      const suma = (String(x.enumeracion).match(/\d+/g) || []).reduce((a, b) => a + +b, 0);
+      if (suma !== String(x.solucion || "").length) e.criptico.push("la enumeración no coincide con la solución");
+      if (x.definicion && !String(x.pista).includes(x.definicion)) e.criptico.push("la definición no aparece en la pista");
+      if (x.indicador && !String(x.pista).includes(x.indicador)) e.criptico.push("el indicador no aparece en la pista");
+      for (const fr of (Array.isArray(x.materialPista) ? x.materialPista : [])) if (!String(x.pista).includes(fr)) e.criptico.push(`el material «${fr}» no aparece en la pista`);
+    }
+  }
+  const cx = d.conexiones || [];
+  if (cx.map(x => x.nivel).join() !== "amarillo,verde,azul,morado") e.conexiones.push("los grupos deben ser amarillo, verde, azul y morado, en ese orden");
+  const todas = cx.flatMap(x => x.palabras || []).map(w => w.toUpperCase());
+  if (todas.length !== 16 || cx.some(x => (x.palabras || []).length !== 4)) e.conexiones.push("cada grupo necesita exactamente 4 palabras");
+  if (new Set(todas).size !== todas.length) e.conexiones.push("hay palabras repetidas");
+  return e;
+}
+
+// ---------- estado global ----------
+let DIAS = [], DIA = null, ERRORES = null, fechaElegida = null, vista = "portada";
+let EST = {};            // estado por juego del día actual
+let capaAbierta = false;
+let FIRMAS = {};
+const clave = j => `injenio:${DIA.fecha}:${j}:${FIRMAS[j]}`;
+const guardar = j => ls.set(clave(j), EST[j]);
+function registrar(j) { if (!DIA) return; (HIST[DIA.fecha] ||= {})[j] = resumenDe(j, EST[j]); ls.set(HKEY, HIST); }
+
+// ---------- navegación ----------
+function ir(v, empujar = true) {
+  if (!["portada", ...JUEGOS].includes(v)) v = "portada";
+  if (v !== "portada" && (!DIA || ERRORES?.[v]?.length)) v = "portada";
+  vista = v; document.body.dataset.juego = v;
+  for (const s of $$(".vista")) s.hidden = s.id !== "v-" + v;
+  const sec = $("#v-" + v); if (sec && empujar) { sec.classList.remove("entra"); void sec.offsetWidth; sec.classList.add("entra"); }
+  for (const b of $$("nav.secciones button")) b.setAttribute("aria-current", b.dataset.ir === v ? "page" : "false");
+  if (empujar) try { history.replaceState(null, "", v === "portada" ? location.pathname : "#" + v); } catch {}
+  window.scrollTo({top: 0});
+  if (v === "portada") pintarPortada();
+  if (v === "crucigrama") { CR.pintar(); ajustarPistas(); setTimeout(() => CR.enfocar(), 50); }
+  if (v === "criptico") CT.pintar();
+  if (v === "conexiones") CX.pintar();
+  pintarPuntos();
+  if (v !== "portada" && !ls.get("injenio:visto:" + v, false)) { ls.set("injenio:visto:" + v, true); comoSeJuega(v); }
+}
+$$("nav.secciones button").forEach(b => b.onclick = () => ir(b.dataset.ir));
+$("#ir-portada").onclick = () => ir("portada");
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-como]"); if (c) comoSeJuega(c.dataset.como);
+  const a = e.target.closest("[data-ayudas]"); if (a) abrirAyudas(a.dataset.ayudas);
+  const est = e.target.closest("[data-estadisticas]"); if (est) abrirEstadisticas(est.dataset.estadisticas || "todos");
+});
+
+// ---------- capas (modal y hoja) ----------
+function abrirCapa(id, html) {
+  const capa = $("#capa-" + id), caja = capa.firstElementChild;
+  caja.innerHTML = `<button class="cerrar" aria-label="Cerrar">×</button>` + html;
+  capa.hidden = false; capaAbierta = true;
+  caja.querySelector(".cerrar").onclick = () => cerrarCapa(id);
+  capa.onclick = e => { if (e.target === capa) cerrarCapa(id); };
+  setTimeout(() => caja.querySelector(".cerrar").focus(), 0);
+  return caja;
+}
+function cerrarCapa(id) { $("#capa-" + id).hidden = true; capaAbierta = !$("#capa-modal").hidden || !$("#capa-hoja").hidden; if (vista === "crucigrama") CR.enfocar(); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#capa-hoja").hidden) cerrarCapa("hoja"); else if (!$("#capa-modal").hidden) cerrarCapa("modal"); } });
+
+// ---------- cronómetro ----------
+let ultimoGuardado = 0;
+setInterval(() => {
+  if (!DIA || capaAbierta || document.visibilityState !== "visible" || vista === "portada") return;
+  const st = EST[vista];
+  if (!st || st.fin) return;
+  st.ms = (st.ms || 0) + 1000;
+  pintarRelojes();
+  if (Date.now() - ultimoGuardado > 5000) { guardar(vista); ultimoGuardado = Date.now(); }
+}, 1000);
+function pintarRelojes() {
+  if (!DIA) return;
+  $("#cr-reloj").textContent = reloj(EST.crucigrama?.ms || 0);
+  $("#ct-reloj").textContent = reloj(EST.criptico?.ms || 0);
+  $("#cx-reloj").textContent = reloj(EST.conexiones?.ms || 0);
+}
+document.addEventListener("visibilitychange", () => { if (DIA && vista !== "portada") guardar(vista); });
+
+// ---------- pantalla de resultado ----------
+function exito({titulo, sub, ms, ayudas, texto, juego, extra = "", fiesta = true, pts = 0, desglose = null}) {
+  const r = juego ? rachaJuego(juego) : null;
+  if (pts) texto += `\n★ ${num(pts)} puntos`;
+  texto += `\ninjenio.github.io`;
+  const caja = abrirCapa("modal", `
+    <div class="kicker">InJenio Nº ${numEdicion(DIA.fecha)}</div>
+    <h2 class="${fiesta ? "festejo" : ""}">${esc(titulo)}</h2><p>${esc(sub)}</p>
+    <div class="stats"><div class="pts"><b id="res-pts">0</b><span>Puntos</span></div><div><b>${reloj(ms)}</b><span>Tiempo</span></div><div><b>${ayudas}</b><span>Ayudas</span></div>${r ? `<div><b>${r.cur}</b><span>Racha</span></div>` : ""}</div>
+    ${desglose && Object.values(desglose).some(Boolean) ? `<ul class="desglose">${Object.entries(desglose).filter(([, v]) => v).map(([k, v]) => `<li><span>${esc(k)}</span><i></i><b class="${v < 0 ? "neg" : ""}">${v > 0 ? "+" : "−"}${Math.abs(v)}</b></li>`).join("")}</ul>` : ""}
+    ${extra}
+    <pre class="compartir" id="txt-compartir">${esc(texto)}</pre>
+    <div class="fila-btn"><button class="btn prim" id="copiar">Copiar resultado</button>${juego ? `<button class="btn" data-estadisticas="${juego}">Estadísticas</button>` : ""}<button class="btn" id="a-portada">Volver a la portada</button></div>`);
+  if (fiesta) confeti();
+  contar(caja.querySelector("#res-pts"), 0, pts, 1000);
+  caja.querySelector("#copiar").onclick = () => {
+    const ok = () => tostada("Resultado copiado");
+    const fallo = () => { const r = document.createRange(); r.selectNodeContents(caja.querySelector("#txt-compartir")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); tostada("Texto seleccionado: copialo con Ctrl+C o mantené apretado"); };
+    try { navigator.clipboard.writeText(texto).then(ok, fallo); } catch { fallo(); }
+  };
+  caja.querySelector("#a-portada").onclick = () => { cerrarCapa("modal"); ir("portada"); };
+}
+
+// ---------- estadísticas ----------
+const NOMBRE_JUEGO = {crucigrama: "Crucigrama", criptico: "Críptico", conexiones: "Conexiones"};
+function calendario() {
+  const hoy = hoyLocal(), celdas = [];
+  for (let i = 13; i >= 0; i--) {
+    const f = sumarDias(hoy, -i), h = HIST[f] || {};
+    celdas.push(`<div class="${f === hoy ? "hoy" : ""}" title="${esc(fechaLarga(f))}">${aFecha(f).getDate()}<span class="p">${[["crucigrama","cr"],["criptico","ct"],["conexiones","cx"]].map(([j, c]) => `<i class="${h[j]?.ok ? c : ""}"></i>`).join("")}</span></div>`);
+  }
+  return `<h3>Últimas dos semanas</h3><div class="calendario">${celdas.join("")}</div>`;
+}
+function distribucion(filas) {
+  const max = Math.max(1, ...filas.map(f => f[1]));
+  return `<h3>Cómo te fue</h3><div class="dist">${filas.map(([n, v], i) => `<div class="f"><span>${esc(n)}</span><div class="barra-d${v ? "" : " cero"}" style="width:${v ? Math.max(8, v / max * 100) : 0}%;animation-delay:${i * 60}ms">${v}</div></div>`).join("")}</div>`;
+}
+function cuerpoEst(j) {
+  const fechas = Object.keys(HIST);
+  if (j === "todos") {
+    const r = rachaGeneral();
+    const resueltos = fechas.reduce((a, f) => a + JUEGOS.filter(x => HIST[f][x]?.ok).length, 0);
+    const tres = fechas.filter(f => JUEGOS.every(x => HIST[f][x]?.ok)).length;
+    const limpios = fechas.reduce((a, f) => a + JUEGOS.filter(x => HIST[f][x]?.ok && !HIST[f][x].ayudas).length, 0);
+    return `<div class="est-grid"><div><b>${r.cur}</b><span>Racha actual</span></div><div><b>${r.mejor}</b><span>Mejor racha</span></div><div><b>${r.total}</b><span>Días jugados</span></div><div><b>${resueltos}</b><span>Juegos resueltos</span></div><div><b>${tres}</b><span>Días con los tres</span></div><div><b>${limpios}</b><span>Sin ayudas</span></div><div><b>${num(totalPts())}</b><span>Puntos totales</span></div><div><b>${num(Math.max(0, ...Object.keys(PTS).map(ptsDia)))}</b><span>Mejor día</span></div><div><b style="font-size:21px;line-height:1.4">${rangoDe(totalPts()).nombre}</b><span>Rango</span></div></div>${calendario()}`;
+  }
+  const P = fechas.map(f => HIST[f][j]).filter(Boolean), ok = P.filter(p => p.ok), r = rachaJuego(j);
+  const tiempos = ok.map(p => p.ms).filter(x => x > 0);
+  const mejor = tiempos.length ? reloj(Math.min(...tiempos)) : "—", prom = tiempos.length ? reloj(tiempos.reduce((a, b) => a + b, 0) / tiempos.length) : "—";
+  const pct = P.length ? Math.round(ok.length / P.length * 100) + "%" : "—";
+  const vp = Object.keys(PTS).map(f => PTS[f][j]).filter(x => x > 0), sp = vp.reduce((a, b) => a + b, 0);
+  const filas = j === "conexiones"
+    ? [["Sin errores", ok.filter(p => !p.errores).length], ["1 error", ok.filter(p => p.errores === 1).length], ["2 errores", ok.filter(p => p.errores === 2).length], ["3 errores", ok.filter(p => p.errores === 3).length], ["No salió", P.length - ok.length]]
+    : [["Sin ayudas", ok.filter(p => !p.ayudas).length], ["Con ayudas", ok.filter(p => p.ayudas).length]].concat(j === "criptico" ? [["Me rendí", P.length - ok.length]] : []);
+  return `<div class="est-grid"><div><b>${P.length}</b><span>Jugados</span></div><div><b>${pct}</b><span>${j === "crucigrama" ? "Completos" : "Resueltos"}</span></div><div><b>${r.cur}</b><span>Racha actual</span></div><div><b>${r.mejor}</b><span>Mejor racha</span></div><div><b>${mejor}</b><span>Mejor tiempo</span></div><div><b>${prom}</b><span>Promedio</span></div><div><b>${vp.length ? num(Math.max(...vp)) : "—"}</b><span>Mejor puntaje</span></div><div><b>${num(sp)}</b><span>Puntos totales</span></div><div><b>${vp.length ? num(Math.round(sp / vp.length)) : "—"}</b><span>Puntaje medio</span></div></div>${P.length ? distribucion(filas) : `<p class="est-nota">Todavía no terminaste ningún ${esc(NOMBRE_JUEGO[j].toLowerCase())}. Cuando lo hagas, acá aparecen tus tiempos.</p>`}`;
+}
+function abrirEstadisticas(j = "todos") {
+  const caja = abrirCapa("modal", `<div class="kicker">Tus números</div><h2>Estadísticas</h2>
+    <div class="est-tabs" role="tablist">${[["todos", "General"], ...JUEGOS.map(x => [x, NOMBRE_JUEGO[x]])].map(([id, n]) => `<button role="tab" data-t="${id}">${n}</button>`).join("")}</div>
+    <div id="est-cuerpo"></div>
+    <p class="est-nota">Se guardan en este navegador: si jugás desde otro dispositivo, allá se cuentan aparte.</p>`);
+  const pintarE = () => { caja.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.t === j))); caja.querySelector("#est-cuerpo").innerHTML = cuerpoEst(j); };
+  caja.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { j = b.dataset.t; pintarE(); });
+  pintarE();
+}
+function pintarResumen() {
+  const el = $("#p-resumen"); if (!el) return;
+  const r = rachaGeneral(), hoy = hoyLocal(), hoyH = HIST[hoy] || {}, tot = totalPts(), rg = rangoDe(tot);
+  const tira = []; for (let i = 13; i >= 0; i--) { const f = sumarDias(hoy, -i), h = HIST[f] || {};
+    tira.push(`<i class="${f === hoy ? "hoy" : ""}" title="${esc(fechaLarga(f))}">${[["crucigrama","cr"],["criptico","ct"],["conexiones","cx"]].map(([j, c]) => `<s class="${h[j]?.ok ? c : ""}"></s>`).join("")}</i>`); }
+  el.innerHTML = `<div class="resumen-caja"><span class="dato"><b>${r.cur}</b>${r.cur === 1 ? "día" : "días"} de racha</span><span class="dato"><b>${JUEGOS.filter(j => hoyH[j]?.ok).length}/3</b>hoy</span><span class="dato"><b>${num(ptsDia(DIA.fecha))}</b>puntos</span><span class="tira" aria-label="Juegos resueltos en las últimas dos semanas">${tira.join("")}</span><button class="btn chico" data-estadisticas="todos">Estadísticas</button></div><div class="rango" title="Tus puntos de todas las ediciones"><span class="r-nom">${rg.nombre}</span><span class="r-barra"><i style="width:${Math.round(rg.pct * 100)}%"></i></span><span>${num(tot)}${rg.sig ? " / " + num(rg.sig) : ""} puntos</span></div>`;
+  el.hidden = false;
+}
+
+// =============================================================
+// CRUCIGRAMA
+// =============================================================
+function ajustarPistas() {
+  const L = $(".listas"); if (!L || vista !== "crucigrama" || window.innerWidth <= 760) { if (L) { L.style.removeProperty("--fs"); L.style.removeProperty("height"); } return; }
+  const arriba = L.getBoundingClientRect().top + window.scrollY;
+  L.style.height = Math.max(360, Math.min(window.innerHeight - 92, window.innerHeight - arriba - 16)) + "px";
+  const listas = $$(".listas ol"); const sobra = () => listas.some(o => o.scrollHeight > o.clientHeight + 1);
+  let fs = 14; L.style.setProperty("--fs", fs + "px");
+  while (sobra() && fs > 13) { fs -= 0.5; L.style.setProperty("--fs", fs + "px"); }
+}
+let ajusteTimer; window.addEventListener("resize", () => { clearTimeout(ajusteTimer); ajusteTimer = setTimeout(ajustarPistas, 120); });
+const CR = (() => {
+  let F, C, G, palabras, porCelda, numeros, sel = {r: 0, c: 0, dir: "H"}, celebrando = false;
+  const k = (r, c) => r + "," + c;
+  const st = () => EST.crucigrama;
+
+  function preparar() {
+    const cr = DIA.crucigrama; F = cr.filas; C = cr.columnas; G = cr.rejilla;
+    numeros = {}; let n = 1;
+    for (let r = 0; r < F; r++) for (let c = 0; c < C; c++) {
+      if (G[r][c] === "#") continue;
+      const h = (c === 0 || G[r][c-1] === "#") && c + 1 < C && G[r][c+1] !== "#";
+      const v = (r === 0 || G[r-1][c] === "#") && r + 1 < F && G[r+1][c] !== "#";
+      if (h || v) numeros[k(r, c)] = n++;
+    }
+    palabras = []; porCelda = {};
+    for (const [clv, dir] of [["horizontales","H"],["verticales","V"]]) for (const p of cr.pistas[clv]) {
+      const celdas = []; for (let i = 0; i < p.respuesta.length; i++) celdas.push(dir === "H" ? k(p.fila, p.columna + i) : k(p.fila + i, p.columna));
+      const w = {id: dir + numeros[k(p.fila, p.columna)], dir, num: numeros[k(p.fila, p.columna)], pista: p.pista, celdas};
+      palabras.push(w);
+      for (const ce of celdas) (porCelda[ce] ||= {})[dir] = w;
+    }
+    palabras.sort((a, b) => a.dir === b.dir ? a.num - b.num : a.dir === "H" ? -1 : 1);
+    const prim = palabras[0]; const [r, c] = prim.celdas[0].split(",").map(Number); sel = {r, c, dir: prim.dir};
+    // rejilla
+    const rej = $("#cr-rejilla"); rej.style.gridTemplateColumns = `repeat(${C}, minmax(0,1fr))`; rej.style.setProperty("--cols", C); rej.innerHTML = "";
+    for (let r = 0; r < F; r++) for (let c = 0; c < C; c++) {
+      const d = document.createElement("div");
+      if (G[r][c] === "#") { d.className = "celda negra"; d.setAttribute("aria-hidden", "true"); }
+      else { d.className = "celda"; d.dataset.k = k(r, c); d.setAttribute("role", "gridcell"); d.innerHTML = (numeros[k(r,c)] ? `<span class="n">${numeros[k(r,c)]}</span>` : "") + `<span class="l"></span>`; }
+      rej.append(d);
+    }
+    for (const [id, dir] of [["#cr-h","H"],["#cr-v","V"]]) $(id).innerHTML = palabras.filter(w => w.dir === dir).map(w => `<li data-id="${w.id}"><b>${w.num}</b><span>${esc(w.pista)}</span></li>`).join("");
+    if (vista === "crucigrama") requestAnimationFrame(ajustarPistas);
+  }
+  const sol = ce => { const [r, c] = ce.split(",").map(Number); return G[r][c]; };
+  const activa = () => { const pc = porCelda[k(sel.r, sel.c)] || {}; return pc[sel.dir] || pc.H || pc.V; };
+
+  function pintar() {
+    if (!DIA) return;
+    const s = st(), w = activa(); if (w && w.dir !== sel.dir) sel.dir = w.dir;
+    const enPalabra = new Set(w ? w.celdas : []);
+    const okCeldas = new Set(palabras.filter(x => (s.pal || []).includes(x.id)).flatMap(x => x.celdas));
+    for (const d of $$("#cr-rejilla .celda[data-k]")) {
+      const ce = d.dataset.k;
+      d.querySelector(".l").textContent = s.letras[ce] || "";
+      d.classList.toggle("palabra", enPalabra.has(ce));
+      d.classList.toggle("sel", ce === k(sel.r, sel.c));
+      d.classList.toggle("mal", s.mal.includes(ce));
+      d.classList.toggle("rev", s.rev.includes(ce));
+      d.classList.toggle("ok", okCeldas.has(ce));
+      d.setAttribute("aria-label", `${s.letras[ce] || "vacía"}`);
+    }
+    const cruce = w ? (porCelda[k(sel.r, sel.c)] || {})[w.dir === "H" ? "V" : "H"] : null;
+    let hechas = 0;
+    for (const li of $$(".listas li")) {
+      const ww = palabras.find(x => x.id === li.dataset.id), llena = ww.celdas.every(ce => s.letras[ce]);
+      li.classList.toggle("act", ww === w);
+      li.classList.toggle("cruce", ww === cruce);
+      li.classList.toggle("hecha", llena); if (llena) hechas++;
+      li.classList.toggle("ok", (s.pal || []).includes(ww.id));
+    }
+    $("#cr-prog").textContent = `${hechas}/${palabras.length} palabras`;
+    if (w) {
+      const txt = $("#cr-pista");
+      if (txt.dataset.id !== w.id) { txt.dataset.id = w.id; txt.classList.remove("cambia"); void txt.offsetWidth; txt.classList.add("cambia"); }
+      txt.innerHTML = `<b>${w.num}${w.dir === "H" ? "H" : "V"}</b><span>${esc(w.pista)}</span>`;
+      const li = $(`.listas li[data-id="${w.id}"]`); if (li && li.scrollIntoView && window.innerWidth > 760) li.scrollIntoView({block: "nearest"});
+    }
+    pintarRelojes();
+  }
+  const enfocar = () => { if (!capaAbierta && vista === "crucigrama") { const i = $("#cr-input"); i.value = " "; i.focus({preventScroll: true}); } };
+
+  function irPalabra(w, alPrimerVacio = true) {
+    const s = st(); const ce = (alPrimerVacio && w.celdas.find(x => !s.letras[x])) || w.celdas[0];
+    const [r, c] = ce.split(",").map(Number); sel = {r, c, dir: w.dir}; pintar();
+  }
+  function moverEnPalabra(paso) {
+    const w = activa(); if (!w) return; const i = w.celdas.indexOf(k(sel.r, sel.c)); const j = i + paso;
+    if (j >= 0 && j < w.celdas.length) { const [r, c] = w.celdas[j].split(",").map(Number); sel.r = r; sel.c = c; }
+  }
+  function escribir(ch) {
+    const s = st(); if (s.fin || celebrando) return; const ce = k(sel.r, sel.c);
+    if (!s.rev.includes(ce)) { s.letras[ce] = ch; s.mal = s.mal.filter(x => x !== ce); }
+    const w = activa(); const i = w.celdas.indexOf(ce);
+    const sig = w.celdas.slice(i + 1).find(x => !s.letras[x]) || w.celdas[i + 1];
+    if (sig) { const [r, c] = sig.split(",").map(Number); sel.r = r; sel.c = c; }
+    else { const resto = palabras.slice(palabras.indexOf(w) + 1).concat(palabras).find(x => x.celdas.some(y => !s.letras[y])); if (resto && resto !== w) irPalabra(resto); }
+    guardar("crucigrama");
+    const nuevas = premiar(Object.values(porCelda[ce]));
+    pintar();
+    const l = $(`#cr-rejilla [data-k="${ce}"] .l`); if (l) animar([l], "pop");
+    if (nuevas.length) nuevas.forEach(x => { animar(x.celdas.map(y => $(`#cr-rejilla [data-k="${y}"]`)), "ola", 45); tic(x); });
+    else if (w.celdas.every(x => s.letras[x])) animar(w.celdas.map(x => $(`#cr-rejilla [data-k="${x}"]`)), "pulso", 45);
+    comprobar();
+  }
+  function borrar() {
+    const s = st(); if (s.fin) return; const ce = k(sel.r, sel.c);
+    if (s.letras[ce] && !s.rev.includes(ce)) delete s.letras[ce];
+    else { moverEnPalabra(-1); const c2 = k(sel.r, sel.c); if (!s.rev.includes(c2)) delete s.letras[c2]; }
+    s.mal = s.mal.filter(x => s.letras[x]); guardar("crucigrama"); pintar();
+  }
+  function flecha(dr, dc) {
+    const dir = dr ? "V" : "H";
+    if (sel.dir !== dir && (porCelda[k(sel.r, sel.c)] || {})[dir]) { sel.dir = dir; pintar(); return; }
+    let r = sel.r + dr, c = sel.c + dc;
+    while (r >= 0 && r < F && c >= 0 && c < C) { if (G[r][c] !== "#") { sel.r = r; sel.c = c; if (!(porCelda[k(r,c)] || {})[sel.dir]) sel.dir = dir; break; } r += dr; c += dc; }
+    pintar();
+  }
+  // Tab y las flechas de la pista van a la próxima palabra que todavía tenga casillas vacías
+  function saltar(paso) {
+    const s = st(), w = activa(), i = palabras.indexOf(w), n = palabras.length;
+    for (let d = 1; d <= n; d++) { const x = palabras[(i + paso * d + n * n) % n]; if (x.celdas.some(ce => !s.letras[ce])) { irPalabra(x); return; } }
+    irPalabra(palabras[(i + paso + n) % n]);
+  }
+
+  // cada palabra correcta suma 5 por letra (las reveladas no suman); seguidas en poco tiempo dan combo
+  let combo = 0, ultimaPal = 0;
+  function premiar(cands) {
+    const s = st(); if (s.fin) return [];
+    s.pal ||= []; const hechas = [];
+    for (const w of cands) {
+      if (!w || s.pal.includes(w.id) || !w.celdas.every(ce => s.letras[ce] === sol(ce))) continue;
+      s.pal.push(w.id); hechas.push(w);
+      const libres = w.celdas.filter(ce => !s.rev.includes(ce)).length; if (!libres) continue;
+      const ancla = $(`#cr-rejilla [data-k="${w.celdas[w.celdas.length - 1]}"]`), ahora = Date.now();
+      combo = ahora - ultimaPal < 20000 ? combo + 1 : 1; ultimaPal = ahora;
+      sumar("crucigrama", "Palabras", libres * 5, ancla, `${w.num}${w.dir === "H" ? " horizontal" : " vertical"}`);
+      if (combo >= 3) sumar("crucigrama", "Combos", combo >= 5 ? 10 : 5, ancla, `combo ×${combo}`, 380);
+    }
+    return hechas;
+  }
+
+  // tic de correcto: aparece sobre la palabra recién acertada, se dibuja y se va solo
+  function tic(w) {
+    const caja = $(".rejilla-caja"), a = $(`#cr-rejilla [data-k="${w.celdas[0]}"]`), b = $(`#cr-rejilla [data-k="${w.celdas[w.celdas.length - 1]}"]`);
+    const li = $(`.listas li[data-id="${w.id}"]`); if (li) animar([li], "recien");
+    if (!caja || !a || !b) return;
+    const rc = caja.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const el = document.createElement("div"); el.className = "tic"; el.setAttribute("aria-hidden", "true");
+    el.style.cssText = `left:${(ra.left + rb.right) / 2 - rc.left}px;top:${(ra.top + rb.bottom) / 2 - rc.top}px;--t:${Math.round(Math.max(26, Math.min(46, ra.width * 1.05)))}px`;
+    el.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 8.8"/></svg>`;
+    caja.append(el); setTimeout(() => el.remove(), 1500);
+  }
+
+  function comprobar() {
+    const s = st(); const todas = Object.keys(porCelda);
+    if (!todas.every(ce => s.letras[ce])) return;
+    if (todas.every(ce => s.letras[ce] === sol(ce))) {
+      celebrando = true;
+      animar($$("#cr-rejilla .celda[data-k]"), "ola", 0);
+      $$("#cr-rejilla .celda[data-k]").forEach(d => { const [r, c] = d.dataset.k.split(",").map(Number); d.style.animationDelay = ((r + c) * 45) + "ms"; });
+      espera(Math.min(1400, (F + C) * 45 + 500)).then(() => { celebrando = false; terminar(); });
+    }
+    else tostada("Está todo lleno pero hay algún error. Probá con Verificar.");
+  }
+  function terminar() {
+    const s = st(); s.fin = true;
+    const limpio = !s.rev.length && !s.verif;
+    sumar("crucigrama", limpio ? "Sin ayudas" : "Completado", limpio ? 100 : 50);
+    const tb = Math.round(150 * Math.min(1, Math.max(0, (2400000 - s.ms) / 1800000)));
+    if (tb) sumar("crucigrama", "Rapidez", tb);
+    guardar("crucigrama"); registrar("crucigrama"); pintar();
+    const filas = []; const em = palabras.map(w => w.celdas.some(ce => s.rev.includes(ce)) ? "🟨" : "🟩");
+    for (let i = 0; i < em.length; i += 8) filas.push(em.slice(i, i + 8).join(""));
+    const ayudas = s.rev.length + s.verif;
+    exito({titulo: ayudas ? "Crucigrama completo" : "¡Crucigrama limpio!", sub: ayudas ? "Lo terminaste con alguna ayuda." : "Sin una sola ayuda. Impecable.", ms: s.ms, ayudas, juego: "crucigrama", pts: s.pts, desglose: s.d,
+      texto: `InJenio Nº ${numEdicion(DIA.fecha)} · Crucigrama (${dificultadDia(DIA.fecha)})\n${fechaCorta(DIA.fecha)} · ${reloj(s.ms)}\n${filas.join("\n")}`});
+  }
+
+  // ayudas
+  function revelar(celdas) { const s = st(); for (const ce of celdas) { if (s.letras[ce] !== sol(ce)) { s.letras[ce] = sol(ce); if (!s.rev.includes(ce)) s.rev.push(ce); } s.mal = s.mal.filter(x => x !== ce); } premiar(celdas.flatMap(ce => Object.values(porCelda[ce] || {}))); guardar("crucigrama"); pintar(); comprobar(); }
+  const ayudas = {
+    letra: () => revelar([k(sel.r, sel.c)]),
+    palabra: () => revelar(activa().celdas),
+    verificar: () => { const s = st(); s.verif++; sumar("crucigrama", "Verificaciones", -15, $("#cr-pts"), "verificar"); s.mal = Object.keys(s.letras).filter(ce => s.letras[ce] !== sol(ce)); guardar("crucigrama"); pintar(); animar(s.mal.map(x => $(`#cr-rejilla [data-k="${x}"]`)), "tiembla"); tostada(s.mal.length ? `${s.mal.length} letra${s.mal.length > 1 ? "s" : ""} mal, marcadas en rojo` : "Todo lo que escribiste está bien"); },
+    todo: () => revelar(Object.keys(porCelda))
+  };
+
+  // eventos
+  $("#cr-rejilla").addEventListener("click", e => {
+    const d = e.target.closest(".celda[data-k]"); if (!d) return; const [r, c] = d.dataset.k.split(",").map(Number);
+    if (r === sel.r && c === sel.c) { const pc = porCelda[d.dataset.k]; const otra = sel.dir === "H" ? "V" : "H"; if (pc[otra]) sel.dir = otra; }
+    else { sel.r = r; sel.c = c; }
+    pintar(); enfocar();
+  });
+  $(".listas").addEventListener("click", e => { const li = e.target.closest("li"); if (!li) return; irPalabra(palabras.find(w => w.id === li.dataset.id)); enfocar(); });
+  $("#cr-ant").onclick = () => { saltar(-1); enfocar(); };
+  $("#cr-sig").onclick = () => { saltar(1); enfocar(); };
+  const inp = $("#cr-input");
+  inp.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const key = e.key;
+    if (key.length === 1 && LETRA.test(norm(key))) { e.preventDefault(); escribir(norm(key)); return; }
+    const acciones = {Backspace: borrar, Delete: borrar, ArrowUp: () => flecha(-1, 0), ArrowDown: () => flecha(1, 0), ArrowLeft: () => flecha(0, -1), ArrowRight: () => flecha(0, 1), Tab: () => saltar(e.shiftKey ? -1 : 1), " ": () => { const pc = porCelda[k(sel.r, sel.c)]; const o = sel.dir === "H" ? "V" : "H"; if (pc[o]) { sel.dir = o; pintar(); } }, Enter: () => { const pc = porCelda[k(sel.r, sel.c)]; const o = sel.dir === "H" ? "V" : "H"; if (pc[o]) { sel.dir = o; pintar(); } }};
+    if (acciones[key]) { e.preventDefault(); acciones[key](); inp.value = " "; }
+  });
+  inp.addEventListener("input", () => {   // teclados de celular
+    const v = inp.value;
+    if (v === "") borrar();
+    else { const ch = norm(v.slice(-1)); if (LETRA.test(ch)) escribir(ch); }
+    inp.value = " ";
+  });
+  return {preparar, pintar, enfocar, ayudas, activa: () => activa()};
+})();
+
+// =============================================================
+// CRÍPTICO
+// =============================================================
+const CT = (() => {
+  const AYUDAS_CT = [["def", "Definición", "Resalta la parte que define la respuesta"], ["ind", "Indicador", "Resalta la palabra que avisa el juego"], ["mat", "Material", "Resalta las palabras con las que se arma"]];
+  const st = () => { const s = EST.criptico; if (!Array.isArray(s.usadas)) s.usadas = []; return s; };
+  const dato = () => criptoDe(DIA);
+  const vale = () => { const s = EST.criptico, x = dato(); return Math.max(50, BASE_CT[x.nivel] - 40 * (s.usadas || []).length - 15 * (s.intentos || 0)); };
+
+  // fragmentos del material dentro de la pista (campo materialPista, o deducidos de "material")
+  function fragmentosMaterial(x) {
+    if (Array.isArray(x.materialPista) && x.materialPista.length) return x.materialPista.filter(f => f && x.pista.includes(f));
+    const mat = norm(x.material || ""); const usados = new Set([norm(x.definicion || "")]);
+    return (x.pista.match(/[\p{L}]+/gu) || []).filter(w => w.length > 2 && !usados.has(norm(w)) && new RegExp(`\\b${norm(w)}\\b`).test(mat));
+  }
+  const tiene = (x, tipo) => tipo === "def" ? !!x.definicion : tipo === "ind" ? !!x.indicador : fragmentosMaterial(x).length > 0;
+
+  function resaltar(x, activas) {
+    const p = x.pista, marcas = [];
+    const poner = (frag, cl) => { let desde = 0; while (frag) { const i = p.indexOf(frag, desde); if (i < 0) return; const f = i + frag.length;
+      if (!marcas.some(m => i < m[1] && f > m[0])) { marcas.push([i, f, cl]); return; } desde = i + 1; } };
+    if (activas.includes("def")) poner(x.definicion, "def");
+    if (activas.includes("ind")) poner(x.indicador, "ind");
+    if (activas.includes("mat")) for (const fr of fragmentosMaterial(x)) poner(fr, "mat");
+    marcas.sort((a, b) => a[0] - b[0]); let out = "", pos = 0;
+    for (const [a, b, cl] of marcas) { out += esc(p.slice(pos, a)) + `<mark class="${cl}">${esc(p.slice(a, b))}</mark>`; pos = b; }
+    return out + esc(p.slice(pos));
+  }
+  function pintar() {
+    if (!DIA) return; const x = dato(), s = st(), nivel = x.nivel;
+    const L = x.solucion.length, valor = s.fin ? x.solucion : s.valor;
+    const activas = s.fin ? ["def", "ind", "mat"] : s.usadas;
+    let casillas = ""; for (let i = 0; i < L; i++) casillas += `<div class="c" data-i="${i}">${esc(valor[i] || "")}</div>`;
+    $("#ct-caja").innerHTML = `
+      <div class="ct-main">
+        <div class="kicker">Hoy · nivel ${NOMBRE_NIVEL[nivel]}</div>
+        <p class="ct-pista">${resaltar(x, activas)} <span class="enum">${esc(x.enumeracion)}</span></p>
+        <div class="casillas" id="ct-cas">${casillas}${s.fin ? "" : `<input id="ct-input" maxlength="${L}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Respuesta de ${L} letras" value="${esc(s.valor)}">`}</div>
+        ${s.fin ? "" : `<div class="ct-acc"><button class="btn prim" id="ct-comprobar">Comprobar</button><button class="btn" id="ct-borrar">Borrar</button><button class="btn rendirse" id="ct-rendirse">Me rindo</button></div>`}
+        ${s.fin ? `<div class="explic"><div class="kicker">${s.rendido ? "La respuesta era" : "Resuelto"}</div><h3>${esc(x.solucion)}</h3><p style="margin:0">${esc(x.explicacion)}</p></div>` : ""}
+      </div>
+      <aside class="ct-ayudas" aria-label="Ayudas">
+        <div class="kicker">Ayudas</div>
+        ${AYUDAS_CT.map(([id, nombre, desc]) => { const usada = activas.includes(id), hay = tiene(x, id);
+          return `<button class="ayuda-ct a-${id}${usada ? " usada" : ""}" data-ayuda="${id}" ${s.fin || usada || !hay ? "disabled" : ""} aria-pressed="${usada}">
+            <span class="muestra"></span><span><b>${nombre}</b><small>${!hay ? "Esta pista no lleva" : usada ? "Resaltada" : desc}</small></span></button>`; }).join("")}
+        <p class="ct-nota">${s.fin && s.rendido ? "Te rendiste en este nivel." : s.fin ? (s.usadas.length ? `Usaste ${s.usadas.length} de 3.` : "Sin ayudas. ¡Bien ahí!") : "Cada ayuda cuenta en tu resultado."}</p>
+      </aside>`;
+    pintarRelojes();
+    $$(".ayuda-ct[data-ayuda]").forEach(b => b.onclick = () => usar(b.dataset.ayuda));
+    if (s.fin) return;
+    const inp = $("#ct-input");
+    const sync = () => {
+      const v = norm(inp.value).replace(/[^A-ZÑ]/g, "").slice(0, L), antes = (s.valor || "").length;
+      inp.value = v; s.valor = v;
+      $$("#ct-cas .c").forEach((c, i) => { c.textContent = v[i] || ""; c.classList.toggle("foco", document.activeElement === inp && i === Math.min(v.length, L - 1)); });
+      if (v.length > antes) animar([$$("#ct-cas .c")[v.length - 1]], "elige");
+      guardar("criptico");
+    };
+    inp.addEventListener("input", sync); inp.addEventListener("focus", sync); inp.addEventListener("blur", sync);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") comprobar(); });
+    $("#ct-comprobar").onclick = comprobar;
+    $("#ct-borrar").onclick = () => { inp.value = ""; sync(); inp.focus(); };
+    const rb = $("#ct-rendirse");
+    rb.onclick = () => {
+      if (!rb.dataset.confirmar) { rb.dataset.confirmar = "1"; rb.textContent = "¿Seguro? Tocá de nuevo"; rb.classList.add("confirmar"); setTimeout(() => { if (rb.isConnected) { delete rb.dataset.confirmar; rb.textContent = "Me rindo"; rb.classList.remove("confirmar"); } }, 4000); return; }
+      rendirse();
+    };
+  }
+  function rendirse() {
+    const s = st(), x = dato(); if (s.fin) return;
+    s.fin = true; s.rendido = true; fijar("criptico", {}); guardar("criptico"); registrar("criptico"); pintar();
+    animar($$("#ct-cas .c"), "gira", 90);
+    const ex = $(".explic"); if (ex) { ex.classList.add("aparece-suave"); ex.scrollIntoView?.({block: "nearest", behavior: sinMovimiento() ? "auto" : "smooth"}); }
+  }
+  function usar(id) {
+    const s = st(), x = dato(); if (s.fin || s.usadas.includes(id) || !tiene(x, id)) return;
+    const antes = vale(); s.usadas.push(id); guardar("criptico"); pintar(); pintarPuntos("criptico", antes); flotar(vale() - antes, $("#ct-pts"), "ayuda");
+    animar($$(`.ct-pista mark.${id}`), "brilla", 60);
+  }
+  function comprobar() {
+    const s = st(), x = dato();
+    if (s.valor.length < x.solucion.length) { tostada(`Faltan letras: la respuesta tiene ${x.solucion.length}`); return; }
+    if (norm(s.valor) === x.solucion) { const inp = $("#ct-input"); if (inp) inp.disabled = true; animar($$("#ct-cas .c"), "gira", 90); espera(x.solucion.length * 90 + 550).then(terminar); }
+    else { const antes = vale(); s.intentos = (s.intentos || 0) + 1; guardar("criptico"); pintarPuntos("criptico", antes); flotar(vale() - antes, $("#ct-pts"), "intento"); const c = $("#ct-cas"); c.classList.remove("sacude"); void c.offsetWidth; c.classList.add("sacude"); tostada("No es esa. Probá de nuevo o usá una ayuda."); }
+  }
+  function terminar() {
+    const s = st(), nivel = dato().nivel, n = s.usadas.length; s.fin = true; s.rendido = false;
+    const d = {}; d[`Nivel ${NOMBRE_NIVEL[nivel]}`] = BASE_CT[nivel]; if (n) d["Ayudas"] = -40 * n; if (s.intentos) d["Intentos fallidos"] = -15 * s.intentos;
+    const tot = sumaObj(d); if (tot < 50) d["Mínimo garantizado"] = 50 - tot;
+    fijar("criptico", d); guardar("criptico"); registrar("criptico"); pintar();
+    exito({titulo: "¡Lo sacaste!", sub: `Críptico del día, nivel ${NOMBRE_NIVEL[nivel]}.`, ms: s.ms, ayudas: n, juego: "criptico", pts: s.pts, desglose: s.d,
+      texto: `InJenio Nº ${numEdicion(DIA.fecha)} · Críptico (${NOMBRE_NIVEL[nivel]})\n${fechaCorta(DIA.fecha)} · ${reloj(s.ms)}\n${n ? "💡".repeat(n) : "Sin ayudas ✨"}`});
+  }
+  return {pintar, st, vale};
+})();
+
+// =============================================================
+// CONEXIONES
+// =============================================================
+const CX = (() => {
+  const st = () => EST.conexiones;
+  const grupoDe = w => DIA.conexiones.find(g => g.palabras.includes(w));
+  function pintar() {
+    if (!DIA) return; const s = st();
+    const resueltos = s.resueltos.map(n => DIA.conexiones.find(g => g.nivel === n));
+    const restantes = s.orden.filter(w => !resueltos.some(g => g.palabras.includes(w)));
+    const quedan = 4 - s.errores;
+    $("#cx-caja").innerHTML = `
+      <p class="cx-intro">Armá cuatro grupos de cuatro palabras que tengan algo en común.</p>
+      ${s.pistaCat ? `<p class="cx-pista"><span>Uno de los grupos es: <b>${esc(s.pistaCat)}</b></span></p>` : ""}
+      ${resueltos.map((g, i) => `<div class="grupo g-${g.nivel}${ultimo === g.nivel || (ultimo === "todos" && i >= revelarDesde) ? " nuevo" : ""}" style="${ultimo === "todos" && i >= revelarDesde ? `animation-delay:${(i - revelarDesde) * 180}ms` : ""}"><b>${esc(g.categoria)}</b><span>${g.palabras.map(esc).join(", ")}</span></div>`).join("")}
+      ${restantes.length ? `<div class="fichas" role="group" aria-label="Palabras">${restantes.map(w => {
+        const p = s.pistasPal.find(x => x.w === w);
+        return `<button class="ficha${s.sel.includes(w) ? " sel" : ""}${w.length >= 10 ? " larga" : w.length >= 8 ? " media" : ""}" data-w="${esc(w)}" aria-pressed="${s.sel.includes(w)}">${esc(w)}${p ? `<span class="punto" style="background:var(--g-${p.n})" aria-label="pista: grupo ${p.n}"></span>` : ""}</button>`; }).join("")}</div>` : ""}
+      ${s.fin ? "" : `<div class="errores">Errores restantes ${[0,1,2,3].map(i => `<i class="${i < quedan ? "" : "gastado"}"></i>`).join("")}</div>
+      <div class="cx-acc"><button class="btn" id="cx-mezclar">Mezclar</button><button class="btn" id="cx-desel" ${s.sel.length ? "" : "disabled"}>Deseleccionar</button><button class="btn prim" id="cx-enviar" ${s.sel.length === 4 ? "" : "disabled"}>Enviar</button></div>
+      <p class="cx-teclas"><kbd>Enter</kbd> envía · <kbd>Esc</kbd> deselecciona · <kbd>M</kbd> mezcla</p>`}
+      ${s.fin ? `<div class="cx-acc" style="margin-top:16px"><button class="btn" id="cx-res">Ver resultado</button></div>` : ""}`;
+    pintarRelojes(); ultimo = null;
+    if (s.fin) { $("#cx-res").onclick = mostrarResultado; return; }
+    $$(".ficha").forEach(b => b.onclick = () => {
+      if (animando) return;
+      const w = b.dataset.w; const i = s.sel.indexOf(w);
+      if (i >= 0) s.sel.splice(i, 1); else if (s.sel.length < 4) s.sel.push(w); else { animar([b], "tiembla"); tostada("Ya elegiste cuatro: enviá o sacá una"); return; }
+      guardar("conexiones"); pintar();
+      const nb = $$(".ficha").find(x => x.dataset.w === w); if (nb) animar([nb], "elige");
+    });
+    $("#cx-mezclar").onclick = mezclarFichas;
+    $("#cx-desel").onclick = deseleccionar;
+    $("#cx-enviar").onclick = enviar;
+  }
+  // FLIP: cada ficha se desliza desde donde estaba hasta su lugar nuevo
+  function deslizar(cambio, dur = 340) {
+    const antes = new Map($$(".ficha").map(b => [b.dataset.w, b.getBoundingClientRect()]));
+    cambio();
+    if (sinMovimiento()) return;
+    $$(".ficha").forEach((b, i) => { const r0 = antes.get(b.dataset.w); if (!r0 || !b.animate) return; const r1 = b.getBoundingClientRect();
+      const dx = r0.left - r1.left, dy = r0.top - r1.top; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      b.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: "none"}], {duration: dur, delay: i * 12, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards"}); });
+  }
+  function mezclarFichas() { const s = st(); if (s.fin || animando) return; deslizar(() => { s.orden = mezclar(s.orden, Date.now() & 0xffff); guardar("conexiones"); pintar(); }); }
+  function deseleccionar() { const s = st(); if (s.fin || animando || !s.sel.length) return; s.sel = []; guardar("conexiones"); pintar(); }
+  document.addEventListener("keydown", e => {
+    if (vista !== "conexiones" || capaAbierta || !DIA || e.ctrlKey || e.metaKey || e.altKey) return;
+    const s = st(); if (s.fin) return;
+    if (e.key === "Enter" && s.sel.length === 4 && !e.target.closest?.("button")) { e.preventDefault(); enviar(); }
+    else if (e.key === "Escape") deseleccionar();
+    else if (e.key === "m" || e.key === "M") mezclarFichas();
+  });
+  let animando = false, ultimo = null, revelarDesde = 4;
+  async function enviar() {
+    const s = st(); if (s.sel.length !== 4 || animando) return;
+    const firma = s.sel.slice().sort().join("|");
+    if (s.probados.includes(firma)) { tostada("Ya probaste esa combinación"); return; }
+    s.probados.push(firma);
+    s.intentos.push(s.sel.map(w => grupoDe(w).nivel));
+    const g = DIA.conexiones.find(g => s.sel.every(w => g.palabras.includes(w)));
+    const fichasSel = $$(".ficha").filter(b => s.sel.includes(b.dataset.w));
+    animando = true;
+    if (g) {
+      animar(fichasSel, "salta", 90); await espera(4 * 90 + 420);
+      // las cuatro suben a la primera fila antes de convertirse en el grupo
+      const resto = s.orden.filter(w => !s.sel.includes(w));
+      const primero = s.orden.findIndex(w => !s.resueltos.some(n => DIA.conexiones.find(x => x.nivel === n).palabras.includes(w)));
+      const previos = s.orden.slice(0, primero).filter(w => !s.sel.includes(w));
+      deslizar(() => { s.orden = previos.concat(s.sel, resto.filter(w => !previos.includes(w))); pintar(); $$(".ficha").forEach(b => { if (s.sel.includes(b.dataset.w)) b.classList.add("sel"); }); }, 380);
+      await espera(430);
+    }
+    else { animar(fichasSel, "tiembla"); const vivos = $$(".errores i:not(.gastado)"); if (vivos.length) animar([vivos[vivos.length - 1]], "pierde"); await espera(520); }
+    animando = false;
+    if (g) {
+      ultimo = g.nivel;
+      s.resueltos.push(g.nivel); s.sel = [];
+      if (s.resueltos.length === 4) { s.fin = true; s.gano = true; }
+    } else {
+      s.errores++;
+      const casi = DIA.conexiones.some(g => s.sel.filter(w => g.palabras.includes(w)).length === 3);
+      tostada(s.errores >= 4 ? "Se terminaron los intentos" : casi ? "¡A una de distancia!" : "No es un grupo");
+      if (s.errores >= 4) { s.fin = true; s.gano = false; revelarDesde = s.resueltos.length; for (const g2 of DIA.conexiones) if (!s.resueltos.includes(g2.nivel)) s.resueltos.push(g2.nivel); s.sel = []; ultimo = "todos"; }
+    }
+    guardar("conexiones"); if (s.fin) registrar("conexiones"); pintar();
+    if (g) {
+      const caja = $$("#cx-caja .grupo").find(x => x.classList.contains("g-" + g.nivel));
+      sumar("conexiones", "Grupos", GRUPO_PTS[g.nivel], caja, g.nivel);
+      if (s.gano) { const b = Math.max(0, 100 - 35 * s.errores); if (b) sumar("conexiones", "Bonus por pocos errores", b, caja, "bonus", 420); }
+    }
+    if (s.fin) setTimeout(mostrarResultado, s.gano ? 700 : 1100);
+  }
+  function mostrarResultado() {
+    const s = st(); const filas = s.intentos.map(f => f.map(n => EMOJI[n]).join(""));
+    const ayudas = s.pistasPal.length + (s.pistaCat ? 1 : 0);
+    const grilla = `<div class="intentos" aria-label="Tus intentos, en orden">${s.intentos.map((f, i) => `<div>${f.map((n, k) => `<i class="i-${n}" style="animation-delay:${(i * 4 + k) * 35}ms"></i>`).join("")}</div>`).join("")}</div>`;
+    exito({titulo: s.gano ? (s.errores ? "¡Grupos completos!" : "¡Perfecto!") : "Hoy no salió", sub: s.gano ? `Con ${s.errores} error${s.errores === 1 ? "" : "es"}.` : "Mañana hay revancha.", ms: s.ms, ayudas, fiesta: s.gano, juego: "conexiones", extra: grilla, pts: s.pts, desglose: s.d,
+      texto: `InJenio Nº ${numEdicion(DIA.fecha)} · Conexiones\n${fechaCorta(DIA.fecha)} · ${reloj(s.ms)}\n${filas.join("\n")}`});
+  }
+  const ayudas = {
+    palabra() {
+      const s = st(); const g = DIA.conexiones.find(g => !s.resueltos.includes(g.nivel)); if (!g) return;
+      const w = g.palabras.find(w => !s.pistasPal.some(p => p.w === w)); if (!w) { tostada("Ya revelaste todo ese grupo"); return; }
+      s.pistasPal.push({w, n: g.nivel}); guardar("conexiones"); pintar(); tostada(`«${w}» va en el grupo ${g.nivel}`); sumar("conexiones", "Ayudas", -20, $("#cx-pts"), "pista");
+    },
+    categoria() {
+      const s = st(); const g = DIA.conexiones.find(g => !s.resueltos.includes(g.nivel) && g.categoria !== s.pistaCat); if (!g) return;
+      s.pistaCat = g.categoria; guardar("conexiones"); pintar(); sumar("conexiones", "Ayudas", -30, $("#cx-pts"), "pista");
+    }
+  };
+  return {pintar, ayudas};
+})();
+
+// ---------- panel unificado de ayudas ----------
+function abrirAyudas(j) {
+  if (!DIA) return;
+  let html = `<div class="kicker">Ayudas</div><h2>${j === "crucigrama" ? "Crucigrama" : "Conexiones"}</h2>`;
+  if (j === "crucigrama") {
+    const s = EST.crucigrama; const w = CR.activa();
+    html += s.fin ? `<p>Ya está resuelto.</p>` : `<p>Cada letra revelada queda marcada, cuenta en tu resultado y no suma puntos.</p>
+      <div class="ayuda-lista">
+        <button class="btn" data-a="letra">Revelar letra <small>la casilla seleccionada</small></button>
+        <button class="btn" data-a="palabra">Revelar palabra <small>${w ? w.num + (w.dir === "H" ? " horizontal" : " vertical") : ""}</small></button>
+        <button class="btn" data-a="verificar">Verificar <small>marca en rojo lo que está mal · −15 pts</small></button>
+        <button class="btn peligro" data-a="todo">Revelar todo <small>termina el crucigrama</small></button>
+      </div>`;
+  } else {
+    const s = EST.conexiones;
+    html += s.fin ? `<p>La partida ya terminó.</p>` : `<p>Cada pista te cuesta puntos y se suma a tu resultado.</p>
+      <div class="ayuda-lista">
+        <button class="btn" data-a="palabra">Revelar una palabra <small>de un grupo sin resolver · −20 pts</small></button>
+        <button class="btn" data-a="categoria" ${s.pistaCat ? "disabled" : ""}>Revelar una categoría <small>la más fácil que falta · −30 pts</small></button>
+      </div>`;
+  }
+  const caja = abrirCapa("hoja", html);
+  caja.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+    const a = b.dataset.a;
+    if (j === "crucigrama" && a === "todo" && !b.dataset.confirmar) { b.dataset.confirmar = "1"; b.innerHTML = "¿Seguro? Tocá de nuevo para revelar todo"; return; }
+    cerrarCapa("hoja");
+    if (j === "crucigrama") CR.ayudas[a](); else CX.ayudas[a]();
+  });
+}
+
+// ---------- ¿cómo se juega? ----------
+function comoSeJuega(j) {
+  let html = "";
+  if (j === "crucigrama") html = `<div class="kicker">Cómo se juega</div><h2>Crucigrama</h2>
+    <p>Completá la rejilla con las respuestas de las pistas horizontales y verticales. Cada letra sirve para dos palabras, así que una respuesta segura te ayuda con las que la cruzan.</p>
+    <div class="ej-grid" aria-hidden="true"><div class="w">S</div><div class="s">O</div><div class="w">L</div><div class="x"></div><div>&nbsp;</div><div>J</div><div class="x"></div><div></div><div></div><div>O</div><div></div><div></div></div>
+    <p>La casilla amarilla es donde escribís; la celeste es la palabra activa.</p>
+    <h3>Controles</h3>
+    <ul><li>Tocá una casilla para elegirla. Tocala de nuevo para cambiar entre horizontal y vertical.</li><li>Escribí y el cursor avanza solo. Borrar retrocede.</li><li>En compu: flechas para moverte, Tab (o Shift+Tab) para saltar a la próxima pista sin terminar, Enter o Espacio para cambiar de sentido.</li><li>En la lista de pistas, la que cruza la casilla elegida aparece sombreada.</li><li>Las tildes no van: escribí sin acentos. La Ñ cuenta como letra.</li></ul>
+    <h3>Puntos</h3>
+    <p>Cada palabra correcta suma <b>5 puntos por letra</b>. Las letras reveladas no suman. Si completás tres o más palabras seguidas en menos de 20 segundos cada una, ganás un bonus de combo. Al terminar: +100 sin ayudas (+50 con ayudas) y hasta +150 por rapidez. Verificar resta 15.</p>
+    <h3>Dificultad de la semana</h3>
+    <p>De lunes a miércoles las definiciones son directas. De jueves a sábado aparecen dobles sentidos. El domingo la rejilla es más grande y las pistas más ingeniosas.</p>`;
+  if (j === "criptico") html = `<div class="kicker">Cómo se juega</div><h2>Críptico</h2>
+    <p>Cada pista se lee de dos maneras. Una parte es una <b>definición</b> normal de la respuesta. El resto es un <b>juego de palabras</b> que llega a la misma respuesta por otro camino.</p>
+    <h3>Ejemplo paso a paso</h3>
+    <p class="ct-pista" style="font-size:24px" id="ej-pista">Tenor desafinado, arriba en el mapa <span class="enum">(5)</span></p>
+    <div id="ej-pasos"></div>
+    <button class="btn chico" id="ej-sig">Siguiente paso</button>
+    <h3>Puntos</h3>
+    <p>Vale 150, 250 o 400 según el nivel del día. Cada ayuda resta 40 y cada intento fallido 15, pero nunca baja de 50.</p>
+    <h3>Mecanismos frecuentes</h3>
+    <ul><li><b>Anagrama:</b> letras desordenadas («mareado», «revuelto», «se estrelló»).</li><li><b>Palabra oculta:</b> la respuesta está metida entre otras palabras («guarda», «en parte»).</li><li><b>Al revés:</b> se lee de atrás para adelante («de vuelta», «en el espejo»).</li><li><b>Charada:</b> se pegan piezas en orden, muchas veces abreviaturas: números romanos, notas musicales, puntos cardinales.</li><li><b>Inserción y resta:</b> una pieza se mete dentro de otra, o se le quita algo («sin», «pierde»).</li><li><b>Homófono:</b> suena igual («dicen», «se oye»).</li></ul><p>Ojo con las acepciones secundarias: «perro» puede ser CAN y «ese» puede ser la letra S.</p>
+    <p>El número entre paréntesis es la cantidad de letras. Si te trabás, con los botones de ayuda podés resaltar la definición, el indicador o el material dentro de la frase.</p>`;
+  if (j === "conexiones") html = `<div class="kicker">Cómo se juega</div><h2>Conexiones</h2>
+    <p>Hay 16 palabras que forman 4 grupos secretos de 4. Elegí cuatro que compartan algo y tocá <b>Enviar</b>. Tenés 4 errores permitidos.</p>
+    <h3>Probá con este ejemplo</h3>
+    <p style="font-size:14px;color:var(--muted)">Tocá las cuatro frutas.</p>
+    <div class="ej-fichas" id="ej-fichas">${["PERA","MESA","KIWI","SILLA","UVA","SOFÁ","PIÑA","BANCO"].map(w => `<button>${w}</button>`).join("")}</div>
+    <h3>Los colores</h3>
+    <ul><li><b>Amarillo:</b> el vínculo más directo.</li><li><b>Verde:</b> intermedio.</li><li><b>Azul:</b> un vínculo cultural o más abstracto.</li><li><b>Morado:</b> un truco con las palabras mismas, como letras o números escondidos.</li></ul>
+    <p>Ojo con las trampas: algunas palabras parecen encajar en dos grupos. Si acertás tres de cuatro, te avisamos con «¡A una de distancia!».</p>
+    <h3>Puntos</h3>
+    <p>Amarillo 40, verde 60, azul 80 y morado 120. Si ganás, hay un bonus de hasta 100 que baja 35 por cada error. Las pistas restan 20 o 30.</p>
+    <h3>Atajos de teclado</h3>
+    <div class="atajos"><kbd>Enter</kbd><span>Enviar las cuatro elegidas</span><kbd>Esc</kbd><span>Deseleccionar</span><kbd>M</kbd><span>Mezclar las fichas</span></div>`;
+  const caja = abrirCapa("modal", html);
+  if (j === "criptico") {
+    const pasos = [
+      [`<mark class="def">arriba en el mapa</mark>`, "Primero buscá la definición. Suele estar al principio o al final: «arriba en el mapa»."],
+      [`<mark class="ind">desafinado</mark>`, "«Desafinado» parece hablar del cantante, pero es un indicador: avisa que hay letras que se desordenan."],
+      ["TENOR", "El material es la palabra que hay que desordenar: TENOR."],
+      ["NORTE", "TENOR desordenado da NORTE, que es lo que está arriba en el mapa. Las dos lecturas coinciden."]];
+    let i = 0;
+    caja.querySelector("#ej-sig").onclick = e => {
+      if (i >= pasos.length) { i = 0; caja.querySelector("#ej-pasos").innerHTML = ""; e.target.textContent = "Siguiente paso"; return; }
+      caja.querySelector("#ej-pasos").insertAdjacentHTML("beforeend", `<div class="paso"><b>${pasos[i][0]}</b><br>${pasos[i][1]}</div>`);
+      i++; if (i === pasos.length) e.target.textContent = "Ver de nuevo";
+    };
+  }
+  if (j === "conexiones") {
+    const frutas = ["PERA","KIWI","UVA","PIÑA"]; let ok = 0;
+    caja.querySelectorAll("#ej-fichas button").forEach(b => b.onclick = () => {
+      if (frutas.includes(b.textContent)) { if (!b.classList.contains("ok")) { b.classList.add("ok"); ok++; } if (ok === 4) tostada("¡Eso! Un grupo resuelto"); }
+      else tostada(`${b.textContent} no es una fruta`);
+    });
+  }
+}
+
+// ---------- portada ----------
+function estadoJuego(j) {
+  if (ERRORES?.[j]?.length) return `<span class="chip error">No disponible</span>`;
+  const s = EST[j];
+  if (s.fin) return `<span class="chip listo">${(j === "conexiones" && !s.gano) || (j === "criptico" && s.rendido) ? "Terminado" : "Resuelto"} · ${reloj(s.ms)}${s.pts ? " · ★ " + num(s.pts) : ""}</span>`;
+  if (s.ms) return `<span class="chip curso">En curso · ${reloj(s.ms)}</span>`;
+  return `<span class="chip">Sin empezar</span>`;
+}
+const MOTIVOS = {
+  crucigrama: `<div class="m-cr">${"S O L . N|I . U N O|. M A R .|R . N . T|E S A L A".split("|").map(f => f.split(" ").map(x => x === "." ? `<i class="n"></i>` : `<i>${x}</i>`).join("")).join("")}</div>`,
+  criptico: `<div class="m-ct"><i>R</i><i>O</i><i>?</i><i>A</i></div>`,
+  conexiones: `<div class="m-cx">${"a a a a v v z v z m z m m z m v".split(" ").map(c => `<i class="${c}"></i>`).join("")}</div>`
+};
+const FRASES_RESPALDO = ["¿Te animás a resolverlos antes del café?", "Ideal para el colectivo, el subte o la fila del banco.", "Tres juegos, cero excusas.", "Más rápido que leer los titulares.", "Calentá la cabeza antes de arrancar el día.", "Hoy es un buen día para no usar ayudas.", "El mejor ejercicio que vas a hacer sentado."];
+function pintarFrase() {
+  const el = $("#p-frase"); if (!el || !DIA) return;
+  const f = String(DIA.frase || "").trim();
+  el.textContent = f || FRASES_RESPALDO[(numEdicion(DIA.fecha) - 1 + FRASES_RESPALDO.length * 50) % FRASES_RESPALDO.length];
+}
+function pintarPortada() {
+  const cuerpo = $("#p-cuerpo"), aviso = $("#p-aviso");
+  if (!DIA) return;
+  $("#p-num").textContent = `Nº ${numEdicion(DIA.fecha)}`; pintarFrase(); pintarResumen();
+  $("#p-fecha").textContent = fechaLarga(DIA.fecha);
+  const errs = JUEGOS.flatMap(j => ERRORES[j].map(x => `${j[0].toUpperCase() + j.slice(1)}: ${x}`));
+  const viejo = DIA.fecha !== hoyLocal() && !fechaElegida;
+  aviso.innerHTML = (viejo ? `<div class="aviso"><h3>La edición de hoy todavía no está</h3><p style="margin:0">Mientras tanto te mostramos la del ${esc(fechaLarga(DIA.fecha))}.</p></div>` : "")
+    + (errs.length ? `<div class="aviso error"><h3>Esta edición tiene errores</h3><ul>${errs.map(e => `<li>${esc(e)}</li>`).join("")}</ul><button class="btn chico" id="copiar-err">Copiar errores</button></div>` : "");
+  if (errs.length) $("#copiar-err").onclick = () => { try { navigator.clipboard.writeText(`Errores en InJenio ${DIA.fecha}:\n` + errs.join("\n")).then(() => tostada("Errores copiados"), () => tostada("No se pudo copiar")); } catch { tostada("No se pudo copiar"); } };
+  const desc = {
+    crucigrama: [`Crucigrama · ${dificultadDia(DIA.fecha)}`, "Crucigrama", `Rejilla de ${DIA.crucigrama.filas}×${DIA.crucigrama.columnas}. ${dificultadDia(DIA.fecha) === "Fácil" ? "Definiciones directas para arrancar la semana." : dificultadDia(DIA.fecha) === "Avanzado" ? "Pistas con doble sentido." : "La edición dominical, con pistas ingeniosas."}`],
+    criptico: [`Críptico · ${ERRORES.criptico.length ? "" : "nivel " + NOMBRE_NIVEL[criptoDe(DIA)?.nivel] || ""}`, "Críptico", "Una sola pista que esconde la respuesta dos veces. El nivel cambia día a día."],
+    conexiones: ["Conexiones · 16 palabras", "Conexiones", "Encontrá los cuatro grupos de cuatro antes de cometer cuatro errores."]};
+  cuerpo.innerHTML = `<div class="tarjetas">${JUEGOS.map(j => `<button class="tarjeta" data-j="${j}" ${ERRORES[j].length ? "disabled" : ""}><div class="motivo" aria-hidden="true">${MOTIVOS[j]}</div><div class="info"><span class="kicker">${desc[j][0]}</span><h2>${desc[j][1]}</h2><p>${desc[j][2]}</p><span class="mini">${estadoJuego(j)}<span class="jugar">Jugar →</span></span></div></button>`).join("")}</div>
+    ${DIAS.length > 1 ? `<div class="archivo"><label for="sel-dia">Ediciones anteriores</label><select id="sel-dia">${DIAS.map(d => `<option value="${d.fecha}" ${d.fecha === DIA.fecha ? "selected" : ""}>Nº ${numEdicion(d.fecha)} · ${esc(fechaLarga(d.fecha))}</option>`).join("")}</select></div>` : ""}`;
+  $$(".tarjeta").forEach(b => b.onclick = () => ir(b.dataset.j));
+  const sd = $("#sel-dia"); if (sd) sd.onchange = () => { fechaElegida = sd.value === hoyLocal() ? null : sd.value; abrirDia(sd.value); };
+}
+function vacioPortada(titulo, texto) { $("#p-aviso").innerHTML = ""; $("#p-cuerpo").innerHTML = `<div class="vacio"><h2>${esc(titulo)}</h2><p>${esc(texto)}</p></div>`; $("#p-fecha").textContent = fechaLarga(hoyLocal()); }
+
+// ---------- cargar un día ----------
+function cargarDia(d) {
+  if (DIA && vista !== "portada") guardar(vista);
+  DIA = d; ERRORES = validarDia(d);
+  FIRMAS = Object.fromEntries(JUEGOS.map(j => [j, hash(JSON.stringify(d[j])).toString(36)]));
+  const ordenInicial = mezclar(d.conexiones.flatMap(g => g.palabras), hash(d.fecha));
+  EST = {
+    crucigrama: Object.assign({letras: {}, rev: [], mal: [], verif: 0, ms: 0, fin: false, pal: [], pts: 0, d: {}}, ls.get(clave("crucigrama"), {})),
+    criptico: Object.assign({valor: "", usadas: [], ms: 0, fin: false, pts: 0, d: {}}, ls.get(clave("criptico"), {})),
+    conexiones: Object.assign({orden: ordenInicial, sel: [], resueltos: [], errores: 0, intentos: [], probados: [], pistasPal: [], pistaCat: null, ms: 0, fin: false, pts: 0, d: {}}, ls.get(clave("conexiones"), {}))
+  };
+  hdrPrev = ptsDia(d.fecha);
+  if (!ERRORES.crucigrama.length) CR.preparar();
+  const destino = vista;
+  ir(ERRORES[destino]?.length ? "portada" : destino, false);
+}
+function elegirDia() {
+  if (!DIAS.length) { DIA = null; vacioPortada("Todavía no hay ediciones", "Cada día se publica una edición nueva con los tres juegos."); return; }
+  const hoy = hoyLocal();
+  const d = (fechaElegida && DIAS.find(x => x.fecha === fechaElegida)) || DIAS.find(x => x.fecha === hoy) || DIAS.find(x => x.fecha < hoy) || DIAS[DIAS.length - 1];
+  if (!DIA || d.fecha !== DIA.fecha) abrirDia(d.fecha); else if (vista === "portada") pintarPortada();
+}
+
+// ---------- arranque ----------
+async function arrancar() {
+  const inicial = (location.hash || "").slice(1);
+  if (JUEGOS.includes(inicial)) vista = inicial;
+  for (const s of $$(".vista")) s.hidden = s.id !== "v-portada";
+  $("#p-fecha").textContent = fechaLarga(hoyLocal());
+  let fechas = null;
+  try {
+    const r = await fetch("ediciones/indice.json", {cache: "no-cache"});
+    if (r.ok) fechas = (await r.json()).fechas;
+  } catch { fechas = null; }
+  if (!Array.isArray(fechas)) { vacioPortada("No se pudo cargar la edición", "Probá recargar la página en un rato."); return; }
+  DIAS = fechas.filter(f => /^\d{4}-\d{2}-\d{2}$/.test(f)).sort().reverse().map(fecha => ({fecha}));
+  elegirDia();
+}
+const EDICIONES = {};
+async function abrirDia(fecha) {
+  try {
+    if (!EDICIONES[fecha]) {
+      const r = await fetch(`ediciones/${fecha}.json`);
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      if (!(d && d.fecha && d.crucigrama && d.criptico && d.conexiones)) throw new Error("incompleta");
+      EDICIONES[fecha] = d;
+    }
+    cargarDia(EDICIONES[fecha]);
+  } catch { if (!DIA) vacioPortada("No se pudo cargar la edición", "Probá recargar la página en un rato."); else tostada("No se pudo abrir esa edición"); }
+}
+try { document.fonts && document.fonts.ready.then(ajustarPistas); } catch {}
+arrancar();
+})();
+</script>
+
+</body></html>
