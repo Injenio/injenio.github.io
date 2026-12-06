@@ -1459,6 +1459,18 @@ function elegirDia() {
   if (!DIA || d.fecha !== DIA.fecha) abrirDia(d.fecha); else if (vista === "portada") pintarPortada();
 }
 
+// ---------- cambio de día a las 00:00 ----------
+// Si la página queda abierta, a medianoche pasa sola a la edición nueva (solo en la portada, para no cortar una partida).
+let diaVisto = hoyLocal();
+function cambioDeDia() { location.reload(); }
+setInterval(() => {
+  const hoy = hoyLocal();
+  if (hoy === diaVisto || vista !== "portada" || capaAbierta) return;
+  diaVisto = hoy;
+  if (fechaElegida) return;
+  cambioDeDia();
+}, 30000);
+
 // ---------- arranque ----------
 async function arrancar() {
   const inicial = (location.hash || "").slice(1);
