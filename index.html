@@ -528,7 +528,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s).toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\u0001/g, "Ñ");
 const LETRA = /^[A-ZÑ]$/;
-const LANZAMIENTO = "2026-12-07";
+const LANZAMIENTO = "2026-12-08";
 const JUEGOS = ["crucigrama", "criptico", "conexiones"];
 const NIVELES = ["facil", "medio", "dificil"];
 const NOMBRE_NIVEL = {facil:"Fácil", medio:"Medio", dificil:"Difícil"};
@@ -976,9 +976,8 @@ const CR = (() => {
     const s = st(); if (s.fin || celebrando) return; const ce = k(sel.r, sel.c);
     if (!s.rev.includes(ce)) { s.letras[ce] = ch; s.mal = s.mal.filter(x => x !== ce); }
     const w = activa(); const i = w.celdas.indexOf(ce);
-    const sig = w.celdas.slice(i + 1).find(x => !s.letras[x]) || w.celdas[i + 1];
+    const sig = w.celdas[i + 1];   // siempre la casilla siguiente de la palabra (sobreescribe); al final se queda en la última
     if (sig) { const [r, c] = sig.split(",").map(Number); sel.r = r; sel.c = c; }
-    else { const resto = palabras.slice(palabras.indexOf(w) + 1).concat(palabras).find(x => x.celdas.some(y => !s.letras[y])); if (resto && resto !== w) irPalabra(resto); }
     guardar("crucigrama");
     const nuevas = premiar(Object.values(porCelda[ce]));
     pintar();
@@ -1275,7 +1274,7 @@ const CX = (() => {
     } else {
       s.errores++;
       const casi = DIA.conexiones.some(g => s.sel.filter(w => g.palabras.includes(w)).length === 3);
-      tostada(s.errores >= 4 ? "Se terminaron los intentos" : casi ? "¡A una de distancia!" : "No es un grupo");
+      tostada(s.errores >= 4 ? "Se terminaron los intentos" : casi ? "¡A una!" : "No es un grupo");
       if (s.errores >= 4) { s.fin = true; s.gano = false; revelarDesde = s.resueltos.length; for (const g2 of DIA.conexiones) if (!s.resueltos.includes(g2.nivel)) s.resueltos.push(g2.nivel); s.sel = []; ultimo = "todos"; }
     }
     guardar("conexiones"); if (s.fin) registrar("conexiones"); pintar();
