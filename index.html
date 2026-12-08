@@ -13,7 +13,7 @@
   --accent:var(--cr); --accent-soft:var(--cr-soft); --accent-ink:#ffffff;
   --sel:#ffd447; --word:#dde6ff; --bad:#c42d2d; --bad-soft:#fde6e5; --good:#178a4c;
   --g-amarillo:#f5d360; --g-verde:#9ed27c; --g-azul:#94bdf0; --g-morado:#c3a7ef; --on-group:#171b2e;
-  --black:#171b2e; --cell:#ffffff; --mat:#ffe9a8;
+  --black:#171b2e; --cell:#ffffff; --mat:#ffe9a8; --hl-mat:rgba(255,200,40,.42); --hl-ind:rgba(13,140,111,.20);
   --sombra:0 1px 2px rgba(23,27,46,.06),0 8px 24px rgba(23,27,46,.06);
   --f-display:"Young Serif", Georgia, "Times New Roman", serif;
   --f-ui:"Figtree", "Segoe UI", system-ui, sans-serif;
@@ -24,13 +24,13 @@
   --red:#ff5b4f;
   --cr:#86a2ff; --cr-soft:#1f2a55; --ct:#45d0aa; --ct-soft:#123a32; --cx:#b79cff; --cx-soft:#2c2350;
   --accent-ink:#0d1020; --sel:#a8840e; --word:#243262; --bad:#ff8f8a; --bad-soft:#3d1d22; --good:#6fdc9c;
-  --black:#05060c; --cell:#1b2036; --mat:#5a4a12; --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+  --black:#05060c; --cell:#1b2036; --mat:#5a4a12; --hl-mat:rgba(255,212,71,.26); --hl-ind:rgba(69,208,170,.22); --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d1020; --card:#161a2d; --wash:#1d2238; --line:#2a304b; --ink:#eef0f8; --muted:#9ba2bf;
   --red:#ff5b4f;
   --cr:#86a2ff; --cr-soft:#1f2a55; --ct:#45d0aa; --ct-soft:#123a32; --cx:#b79cff; --cx-soft:#2c2350;
   --accent-ink:#0d1020; --sel:#a8840e; --word:#243262; --bad:#ff8f8a; --bad-soft:#3d1d22; --good:#6fdc9c;
-  --black:#05060c; --cell:#1b2036; --mat:#5a4a12; --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+  --black:#05060c; --cell:#1b2036; --mat:#5a4a12; --hl-mat:rgba(255,212,71,.26); --hl-ind:rgba(69,208,170,.22); --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
 body[data-juego="criptico"]{--accent:var(--ct);--accent-soft:var(--ct-soft)}
 body[data-juego="conexiones"]{--accent:var(--cx);--accent-soft:var(--cx-soft)}
 
@@ -101,6 +101,8 @@ main{padding-block:28px 48px}
 .chip.curso{background:var(--cs,var(--accent-soft));color:var(--c,var(--accent))}
 .chip.listo{background:var(--c,var(--ink));color:var(--card)}
 .chip.error{background:var(--bad-soft);color:var(--bad)}
+.mi-dia{margin-top:24px;display:flex;justify-content:center}
+.mi-dia .btn{padding:11px 22px;font-size:15px}
 .archivo{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 .archivo select{font:inherit;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
 .aviso{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:14px 18px;margin-bottom:22px}
@@ -190,20 +192,21 @@ body[data-juego="crucigrama"] .wrap{max-width:1600px}
 .ayuda-ct small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
 .muestra{flex:none;width:26px;height:18px;border-radius:4px;background:var(--card);position:relative}
 .a-def .muestra::after{content:"";position:absolute;left:3px;right:3px;bottom:3px;height:3px;background:var(--accent);border-radius:2px}
-.a-ind .muestra{background:var(--accent-soft)}
-.a-mat .muestra{background:var(--mat)}
+.a-ind .muestra{background:linear-gradient(transparent 50%,var(--hl-ind) 50%)}
+.a-ind .muestra::after{content:"";position:absolute;left:3px;right:3px;bottom:3px;border-bottom:2px dotted var(--accent)}
+.a-mat .muestra{background:linear-gradient(transparent 50%,var(--hl-mat) 50%)}
 .ct-nota{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
 .btn.rendirse{margin-left:auto;color:var(--muted);border-color:transparent;background:none}
 .btn.rendirse:hover{color:var(--bad);border-color:var(--bad)}
 .btn.rendirse.confirmar{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
 .explic.aparece-suave{animation:aparece .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:.35s}
-mark.mat{background:var(--mat);color:inherit;border-radius:4px;padding:0 4px}
-@keyframes brilla{0%{box-shadow:0 0 0 0 var(--accent)}40%{box-shadow:0 0 0 6px var(--accent-soft)}100%{box-shadow:0 0 0 0 transparent}}
+mark.mat{background:linear-gradient(transparent 55%,var(--hl-mat) 55%,var(--hl-mat) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@keyframes brilla{0%{opacity:.35}100%{opacity:1}}
 mark.brilla{animation:brilla .7s ease-out}
 .ct-pista{font-family:var(--f-display);font-size:clamp(26px,5.6vw,40px);line-height:1.22;margin:10px 0 6px;text-wrap:balance}
 .ct-pista .enum{font-family:var(--f-ui);font-size:.5em;color:var(--muted);font-weight:700;white-space:nowrap}
-mark.def{background:none;color:inherit;border-bottom:3px solid var(--accent);padding-bottom:1px}
-mark.ind{background:var(--accent-soft);color:inherit;border-radius:4px;padding:0 4px}
+mark.def{background:none;color:inherit;text-decoration:underline 3px var(--accent);text-underline-offset:.14em}
+mark.ind{background:linear-gradient(transparent 55%,var(--hl-ind) 55%,var(--hl-ind) 92%,transparent 92%);color:inherit;padding:0 2px;text-decoration:underline 2px dotted var(--accent);text-underline-offset:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .casillas{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin:24px 0 18px;cursor:text}
 .casillas .c{width:clamp(34px,9vw,48px);aspect-ratio:1;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(18px,5vw,24px);background:var(--bg);transition:border-color .1s}
 .casillas .c.foco{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -1429,9 +1432,32 @@ function pintarPortada() {
     criptico: [`Críptico · ${ERRORES.criptico.length ? "" : "nivel " + NOMBRE_NIVEL[criptoDe(DIA)?.nivel] || ""}`, "Críptico", "Una sola pista que esconde la respuesta dos veces. El nivel cambia día a día."],
     conexiones: ["Conexiones · 16 palabras", "Conexiones", "Encontrá los cuatro grupos de cuatro antes de cometer cuatro errores."]};
   cuerpo.innerHTML = `<div class="tarjetas">${JUEGOS.map(j => `<button class="tarjeta" data-j="${j}" ${ERRORES[j].length ? "disabled" : ""}><div class="motivo" aria-hidden="true">${MOTIVOS[j]}</div><div class="info"><span class="kicker">${desc[j][0]}</span><h2>${desc[j][1]}</h2><p>${desc[j][2]}</p><span class="mini">${estadoJuego(j)}<span class="jugar">Jugar →</span></span></div></button>`).join("")}</div>
+    ${JUEGOS.some(j => EST[j]?.fin) ? `<div class="mi-dia"><button class="btn prim" id="compartir-dia">Compartir mi día</button></div>` : ""}
     ${DIAS.length > 1 ? `<div class="archivo"><label for="sel-dia">Ediciones anteriores</label><select id="sel-dia">${DIAS.map(d => `<option value="${d.fecha}" ${d.fecha === DIA.fecha ? "selected" : ""}>Nº ${numEdicion(d.fecha)} · ${esc(fechaLarga(d.fecha))}</option>`).join("")}</select></div>` : ""}`;
   $$(".tarjeta").forEach(b => b.onclick = () => ir(b.dataset.j));
+  const cd = $("#compartir-dia"); if (cd) cd.onclick = compartirDia;
   const sd = $("#sel-dia"); if (sd) sd.onchange = () => { fechaElegida = sd.value === hoyLocal() ? null : sd.value; abrirDia(sd.value); };
+}
+// Un solo texto con los puntos de los tres juegos, el total y la racha (sin grillas ni emojis).
+function textoDia() {
+  const filas = JUEGOS.map(j => `${NOMBRE_JUEGO[j]}: ${EST[j]?.fin ? num(EST[j].pts || 0) : "—"}`);
+  const r = rachaGeneral().cur;
+  const fecha = aFecha(DIA.fecha).toLocaleDateString("es-AR", {weekday: "long", day: "numeric", month: "long"}).replace(",", "");
+  return `InJenio Nº ${numEdicion(DIA.fecha)} · ${fecha}\n${filas.join("\n")}\nTotal del día: ${num(ptsDia(DIA.fecha))} puntos\nRacha: ${dias(r)}\ninjenio.github.io`;
+}
+function compartirDia() {
+  const texto = textoDia();
+  const caja = abrirCapa("modal", `
+    <div class="kicker">InJenio Nº ${numEdicion(DIA.fecha)}</div>
+    <h2>Compartir mi día</h2><p>Copiá el texto y pegalo donde quieras.</p>
+    <pre class="compartir" id="txt-compartir">${esc(texto)}</pre>
+    <div class="fila-btn"><button class="btn prim" id="copiar">Copiar texto</button><button class="btn" id="a-portada">Cerrar</button></div>`);
+  caja.querySelector("#copiar").onclick = () => {
+    const ok = () => tostada("Texto copiado");
+    const fallo = () => { const r = document.createRange(); r.selectNodeContents(caja.querySelector("#txt-compartir")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); tostada("Texto seleccionado: copialo con Ctrl+C o mantené apretado"); };
+    try { navigator.clipboard.writeText(texto).then(ok, fallo); } catch { fallo(); }
+  };
+  caja.querySelector("#a-portada").onclick = () => cerrarCapa("modal");
 }
 function vacioPortada(titulo, texto) { $("#p-aviso").innerHTML = ""; $("#p-cuerpo").innerHTML = `<div class="vacio"><h2>${esc(titulo)}</h2><p>${esc(texto)}</p></div>`; $("#p-fecha").textContent = fechaLarga(hoyLocal()); }
 
